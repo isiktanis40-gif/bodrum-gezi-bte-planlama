@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rota Detayı - Bodrum Gezi &amp; Bütçe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sayfa-kapsayici">
+        <header class="ust-baslik">
+            <h1 id="rota-baslik">Rota Detayı</h1>
+        </header>
+
+        <div class="ust-donus-bar">
+            <a href="index.html" class="listele-buton">Ana Sayfaya Dön</a>
+        </div>
+
+        <section class="bolum karsilama-kutusu">
+            <p id="rota-ozet" class="karsilama-notu">Rota bilgileri yükleniyor...</p>
+            <div class="secim-ozeti" id="rota-bilgi-kutusu">
+                <span>Tahmini Süre:</span> <strong id="rota-sure">-</strong>
+                <span> • Bütçe Notu:</span> <strong id="rota-butce">-</strong>
+            </div>
+        </section>
+
+        <section class="bolum">
+            <h2 class="bolum-basligi populer-bolum-basligi">Rota Durakları</h2>
+            <div id="rota-duraklari" class="mekan-grid"></div>
+        </section>
+
+        <a href="index.html" class="listele-buton">Ana Sayfaya Dön</a>
+    </div>
+
+    <script>
+        const ROTALAR = {
+            "sabah-tarih-sanat": {
+                baslik: "Sabah Tarihi & Sanat Turu",
+                ozet: "Bodrum Kalesi ve Halikarnas Mozolesi ile güne başlayıp Zeki Müren Sanat Müzesi hattında devam eden merkez rotası.",
+                sure: "4 - 5 Saat",
+                butce: "0-500 TL (Müzekart önerilir)",
+                duraklar: [
+                    {
+                        id: "bodrum-kalesi",
+                        baslik: "1. Bodrum Kalesi",
+                        ozet: "Deniz manzarası, tarihi kuleleri ve sergi alanlarıyla rotanın ilk durağı.",
+                        gorsel: "bodrum kalesi.jpg",
+                        href: "detay.html?mekan=bodrum-kalesi"
+                    },
+                    {
+                        id: "halikarnas-mozolesi",
+                        baslik: "2. Halikarnas Mozolesi",
+                        ozet: "Antik dünyanın yedi harikasından biri sayılan anıt mezarın kalıntıları ve açık hava sergi alanı.",
+                        gorsel: "halikarnas-mozolesi.jpg",
+                        href: "detay.html?mekan=halikarnas-mozolesi"
+                    },
+                    {
+                        id: "zeki-muren-sanat-muzesi",
+                        baslik: "3. Zeki Müren Sanat Müzesi",
+                        ozet: "Sanatçının yaşamından izler, sahne kostümleri ve özel eşyalarının sergilendiği müze ev.",
+                        gorsel: "zeki-muren-sanat-muzesi.jpg",
+                        href: "detay.html?mekan=zeki-muren-sanat-muzesi"
+                    }
+                ]
+            },
+            "ogleden-sonra-kultur-sahil": {
+                baslik: "Öğleden Sonra Kültür & Sahil",
+                ozet: "Bodrum Antik Tiyatrosu ve Bitez Plajı ekseninde hem tarih hem deniz molası sunan dengeli gün planı.",
+                sure: "5 - 6 Saat",
+                butce: "500-2000 TL",
+                duraklar: [
+                    {
+                        id: "antik-tiyatro",
+                        baslik: "1. Bodrum Antik Tiyatrosu",
+                        ozet: "Yamaç üzerine kurulu taş oturma sıraları ve şehir manzarasıyla öğleden sonra başlangıç noktası.",
+                        gorsel: "tiyatro2.jpg",
+                        href: "detay.html?mekan=antik-tiyatro"
+                    },
+                    {
+                        id: "bitez-plaji",
+                        baslik: "2. Bitez Plajı",
+                        ozet: "Uzun sahil şeridi, sakin denizi ve kıyı boyunca sıralanan mekanlarıyla yüzme ve dinlenme molası.",
+                        gorsel: "bitez-plaji.jpg",
+                        href: "detay.html?mekan=bitez-plaji"
+                    }
+                ]
+            },
+            "gumusluk-gun-batimi": {
+                baslik: "Gümüşlük & Gün Batımı Hattı",
+                ozet: "Sakin kıyı yürüyüşü ve gün batımı manzarasını Gümüşlük sahil sofrasıyla birleştiren akşam rotası.",
+                sure: "3 - 4 Saat",
+                butce: "500-2000 TL / 2000-5000 TL",
+                duraklar: [
+                    {
+                        id: "gumusluk",
+                        baslik: "1. Gümüşlük Sahili",
+                        ozet: "Tavşan Adası manzarası ve sakin atmosferiyle gün batımı yürüyüşü.",
+                        gorsel: "gumusluk.jpg",
+                        href: "detay.html?mekan=gumusluk"
+                    },
+                    {
+                        id: "gumusluk-balik-evi",
+                        baslik: "2. Gümüşlük Balık Evi",
+                        ozet: "Gümüşlük kıyısında gün batımı manzarası, deniz ürünleri ve klasik Ege sofrası.",
+                        gorsel: "gumusluk-balik-evi.jpg",
+                        href: "detay.html?mekan=gumusluk-balik-evi"
+                    }
+                ]
+            },
+            "doga-kahvalti-plaj-eglence": {
+                baslik: "Doğa, Kahvaltı, Plaj & Akşam",
+                ozet: "Sabah Leleg Yolu'nda doğa yürüyüşü, ardından bahçe kahvaltısı, öğleden sonra Bitez Plajı ve akşam Inspera Bodrum'da etkinlik/eğlence içeren tam gün planı.",
+                sure: "Tüm Gün (8 - 10 Saat)",
+                butce: "1.500 - 3.500 TL (Kahvaltı, şezlong ve etkinlik seçimine göre)",
+                duraklar: [
+                    {
+                        id: "leleg-yolu",
+                        baslik: "1. Leleg Yolu Parkuru (Doğa Yürüyüşü)",
+                        ozet: "Serin sabah saatlerinde antik taş yollar ve zeytinlikler arasında doğa yürüyüşüyle güne başla.",
+                        gorsel: "leleg-yolu.jpg",
+                        href: "detay.html?mekan=leleg-yolu"
+                    },
+                    {
+                        id: "inari-bahce-kahvalti",
+                        baslik: "2. İnari Bahçe Kahvaltı (Sabah Kahvaltısı)",
+                        ozet: "Yürüyüş sonrası sakin bahçe ortamında sıcak hamur işleri ve Ege kahvaltılıklarıyla enerji topla.",
+                        gorsel: "inari-kahvalti.jpg",
+                        href: "detay.html?mekan=inari-bahce-kahvalti"
+                    },
+                    {
+                        id: "bitez-halk-plaji",
+                        baslik: "3. Bitez Halk Plajı (Deniz Molası)",
+                        ozet: "Sığ denizi ve uzun sahil şeridiyle günün ortasında ferahlatıcı bir yüzme ve dinlenme molası.",
+                        gorsel: "bitez.jpg",
+                        href: "detay.html?mekan=bitez-halk-plaji"
+                    },
+                    {
+                        id: "inspera-bodrum",
+                        baslik: "4. Inspera Bodrum (Plaj Sonrası Eğlence & Etkinlik)",
+                        ozet: "Akşam konser, tiyatro veya kültür-sanat etkinliğiyle günü keyifli bir atmosferde tamamla.",
+                        gorsel: "inspera-bodrum.jpg",
+                        href: "detay.html?mekan=inspera-bodrum"
+                    }
+                ]
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const seciliRotaKey = params.get("rota") || "sabah-tarih-sanat";
+        const rota = ROTALAR[seciliRotaKey] || ROTALAR["sabah-tarih-sanat"];
+
+        document.title = rota.baslik + " - Bodrum Gezi & Bütçe";
+        document.getElementById("rota-baslik").textContent = rota.baslik;
+        document.getElementById("rota-ozet").textContent = rota.ozet;
+        document.getElementById("rota-sure").textContent = rota.sure;
+        document.getElementById("rota-butce").textContent = rota.butce;
+
+        const duraklarEl = document.getElementById("rota-duraklari");
+        duraklarEl.innerHTML = "";
+
+        rota.duraklar.forEach((durak) => {
+            const link = document.createElement("a");
+            link.href = durak.href;
+            link.className = "populer-kart-link";
+            link.dataset.mekanId = durak.id;
+
+            link.innerHTML = `
+                <article class="populer-kart">
+                    <img src="${durak.gorsel}" alt="${durak.baslik}" class="populer-gorsel">
+                    <h3 class="populer-baslik">${durak.baslik}</h3>
+                    <p class="populer-ozet">${durak.ozet}</p>
+                </article>
+            `;
+
+            duraklarEl.appendChild(link);
+        });
+    </script>
+</body>
+</html>

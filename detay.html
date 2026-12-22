@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mekan Detayı - Bodrum Gezi &amp; Bütçe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sayfa-kapsayici">
+        <header class="ust-baslik">
+            <h1 id="mekan-baslik">Mekan Detayı</h1>
+        </header>
+
+        <div class="ust-donus-bar">
+            <a id="geri-don-link" href="index.html" class="listele-buton">Geri Dön</a>
+        </div>
+
+        <section class="bolum" id="detay-alani">
+            <article class="populer-kart">
+                <img id="mekan-gorsel" src="bodrum kalesi.jpg" alt="Mekan görseli" class="populer-gorsel">
+                <h2 id="mekan-alt-baslik" class="populer-baslik">Yükleniyor...</h2>
+                <p id="mekan-hakkinda" class="populer-ozet"></p>
+
+                <div class="secim-ozeti" style="display:block; margin-top:1rem;">
+                    <p><strong>Kategori:</strong> <span id="mekan-kategori">-</span></p>
+                    <p><strong>Giriş Ücreti:</strong> <span id="mekan-ucret">-</span></p>
+                    <p><strong>Giriş-Çıkış / Çalışma Saatleri:</strong> <span id="mekan-saatler">-</span></p>
+                    <p><strong>Bodrum Merkeze Uzaklığı:</strong> <span id="mekan-uzaklik">-</span></p>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1rem;">
+                    <a id="mekan-harita" href="#" target="_blank" rel="noopener noreferrer" class="listele-buton">Haritada Gör</a>
+                    <button type="button" id="favori-btn" class="ana-buton">Favorilere Ekle</button>
+                </div>
+            </article>
+        </section>
+
+        <section class="bolum" id="mekan-durum-bolumu">
+            <h2 class="bolum-basligi populer-bolum-basligi">Bu Mekan Hâlâ Var mı?</h2>
+            <div class="secim-ozeti" style="display:block;">
+                <p id="durum-ozet-metni">Henüz bildirim yapılmadı. İlk oyu sen ver!</p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:0.75rem;">
+                    <button type="button" id="durum-evet-btn" class="ana-buton">✓ Evet, mekan hâlâ mevcut</button>
+                    <button type="button" id="durum-hayir-btn" class="temizle-buton">✕ Hayır, mekan kapandı</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="bolum" id="yorum-bolumu">
+            <h2 class="bolum-basligi populer-bolum-basligi">Yorumlar ve Değerlendirmeler</h2>
+            <div class="secim-ozeti" style="display:block; margin-bottom:1rem;">
+                <strong>Ortalama Puan:</strong> <span id="ortalama-puan">-</span>
+                <span> (<span id="yorum-sayisi">0</span> yorum)</span>
+            </div>
+
+            <form id="yorum-formu" class="secim-ozeti" style="display:flex; flex-direction:column; gap:0.75rem;">
+                <input type="text" id="yorum-yazar" class="arama-kutusu" placeholder="Adın (isteğe bağlı)" maxlength="40">
+                <select id="yorum-puan" class="arama-kutusu" aria-label="Puan ver" required>
+                    <option value="5">★★★★★ (5/5)</option>
+                    <option value="4">★★★★☆ (4/5)</option>
+                    <option value="3">★★★☆☆ (3/5)</option>
+                    <option value="2">★★☆☆☆ (2/5)</option>
+                    <option value="1">★☆☆☆☆ (1/5)</option>
+                </select>
+                <textarea id="yorum-metin" class="arama-kutusu" rows="3" placeholder="Bu mekan hakkında deneyimini yaz..." required></textarea>
+                <button type="submit" class="listele-buton" style="border:none; cursor:pointer; align-self:flex-start;">Yorumu Gönder</button>
+            </form>
+
+            <div id="yorum-listesi" style="display:flex; flex-direction:column; gap:0.75rem; margin-top:1rem;"></div>
+            <p id="yorum-bos-mesaj" class="favori-bos-mesaj">Henüz yorum yapılmamış. İlk yorumu sen yazabilirsin.</p>
+        </section>
+
+        <a href="index.html" class="listele-buton">Ana Sayfaya Dön</a>
+    </div>
+
+    <script>
+        const MEKANLAR = {
+            /* --- TARİHİ YERLER (tarihi-yerler.html) --- */
+            "bodrum-kalesi": {
+                baslik: "Bodrum Kalesi",
+                kategori: "Tarihi Yerler",
+                geriSayfa: "tarihi-yerler.html",
+                gorsel: "bodrum kalesi.jpg",
+                ucret: "MüzeKart geçerli (Mobil MüzeKart 300 TL; 18 yaş altı ve 65 yaş üstü T.C. vatandaşları ücretsiz). Kart yoksa yabancı e-bilet 20 Euro; gişe/sezonluk tarife değişebilir.",
+                saatler: "Yaz: 08:30 - 22:00 / Kış: 08:30 - 17:30",
+                uzaklik: "0 km (Bodrum Merkez)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Bodrum+Kalesi",
+                hakkinda: "15. yüzyılda St. Jean Şövalyeleri tarafından inşa edilen Bodrum Kalesi, günümüzde Sualtı Arkeoloji Müzesi'ne ev sahipliği yapar. Deniz manzaralı kuleleri, zindanları ve batık sergileriyle Bodrum'un en bilinen simge yapılarından biridir."
+            },
+            "antik-tiyatro": {
+                baslik: "Bodrum Antik Tiyatrosu",
+                kategori: "Tarihi Yerler",
+                geriSayfa: "tarihi-yerler.html",
+                gorsel: "tiyatro2.jpg",
+                ucret: "Açık hava ören yeri; MüzeKart (300 TL) kapsamında kontrol edilmelidir. Konser ve özel etkinliklerde bilet 400 - 2.500 TL bandında değişir.",
+                saatler: "Genellikle 08:30 - 17:00 (Etkinlik dönemlerinde saatler değişir.)",
+                uzaklik: "2 km (Kıbrıs Şehitleri Cd. üzeri)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Bodrum+Antik+Tiyatrosu",
+                hakkinda: "MÖ 4. yüzyılda Kral Mausolos döneminde inşa edilen antik tiyatro, Anadolu'nun en eski tiyatrolarından biri olarak kabul edilir. Yamaç üzerine kurulu taş oturma sıraları ve Bodrum Körfezi'ne bakan manzarasıyla öne çıkar."
+            },
+            "halikarnas-mozolesi": {
+                baslik: "Halikarnas Mozolesi",
+                kategori: "Tarihi Yerler",
+                geriSayfa: "tarihi-yerler.html",
+                gorsel: "halikarnas-mozolesi.jpg",
+                ucret: "MüzeKart geçerli (Mobil MüzeKart 300 TL; 18 yaş altı ve 65 yaş üstü T.C. vatandaşları ücretsiz). Kart yoksa bakanlık gişe/yabancı bilet tarifesi uygulanır.",
+                saatler: "Yaz: 08:30 - 19:00 / Kış: 08:30 - 17:30",
+                uzaklik: "1 km (Bodrum Merkez)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Halikarnas+Mozolesi+Bodrum",
+                hakkinda: "Antik dünyanın yedi harikasından biri sayılan anıt mezar, Karya Kralı Mausolos anısına yaptırılmıştır. Günümüzde açık hava müzesi olarak ziyarete açık olan alanda temeller, mimari parçalar ve bilgilendirme panoları görülebilir."
+            },
+            "pedasa": {
+                baslik: "Pedasa Antik Kenti",
+                kategori: "Tarihi Yerler",
+                geriSayfa: "tarihi-yerler.html",
+                gorsel: "pedasa.jpg",
+                ucret: "0 TL (Ücretsiz doğa ve ören yeri yürüyüşü; rehberli turlar kişi başı ~600 - 1.500 TL).",
+                saatler: "Gün boyu açık (Doğa yürüyüşü için gündüz saatleri önerilir.)",
+                uzaklik: "5 km (Konacık sırtları)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Pedasa+Antik+Kenti+Bodrum",
+                hakkinda: "Leleg uygarlığının yarımadadaki en önemli yerleşimlerinden biri olan Pedasa, sur kalıntıları, Athena Tapınağı izleri ve yürüyüş parkurlarıyla dikkat çeker. Çam ormanları içinde tarih ve doğayı bir arada sunar."
+            },
+            "kaya-mezarlari": {
+                baslik: "Kaya Mezarları",
+                kategori: "Tarihi Yerler",
+                geriSayfa: "tarihi-yerler.html",
+                gorsel: "kaya-mezarlari.jpg",
+                ucret: "0 TL (Ücretsiz; ulaşım/taksiyle gidilirse merkezden ~150 - 250 TL).",
+                saatler: "Gün boyu açık (Aydınlık saatlerde ziyaret edilmesi önerilir.)",
+                uzaklik: "2 km (Antik Tiyatro civarı)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Bodrum+Kaya+Mezarlari",
+                hakkinda: "Antik Halikarnas'ın nekropol alanında yer alan kaya mezarları, yamaç kayalıklarına oyulmuş mezar odalarıyla dönemin ölü gömme geleneklerini yansıtır. Antik Tiyatro gezisiyle aynı rotada kolayca görülebilir."
+            },
+            "yel-degirmenleri": {
+                baslik: "Bodrum Yel Değirmenleri",
+                kategori: "Tarihi Yerler",
+                geriSayfa: "tarihi-yerler.html",
+                gorsel: "bodrum-yel-degirmenleri-blog-min.jpg",
+                ucret: "0 TL (Seyir alanı ücretsiz; çevredeki kafe/içecek harcamaları ~150 - 400 TL).",
+                saatler: "7/24 açık",
+                uzaklik: "3 km (Bodrum - Gümbet tepesi)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Bodrum+Yel+Degirmenleri",
+                hakkinda: "18. yüzyıldan itibaren un öğütmek amacıyla kullanılan taş gövdeli yel değirmenleri, Bodrum ve Gümbet koylarına hâkim bir tepede sıralanır. Özellikle gün batımı ve fotoğraf çekimi için tercih edilen tarihi bir noktadır."
+            },
+            "tersane": {
+                baslik: "Bodrum Tersanesi",
+                kategori: "Tarihi Yerler",
+                geriSayfa: "tarihi-yerler.html",
+                gorsel: "bodrum tersanesi.jpg",
+                ucret: "0 TL (Genellikle ücretsiz; özel sergilerde ~150 - 500 TL bilet uygulanabilir).",
+                saatler: "Genellikle 09:00 - 18:00",
+                uzaklik: "1 km (Marina yanı)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Bodrum+Osmanli+Tersanesi",
+                hakkinda: "1775 yılında Osmanlı donanması için kurulan tersane, kuleleri ve taş duvarlarıyla Bodrum'un denizcilik tarihini yansıtır. Günümüzde sanat galerisi ve sergi alanı olarak da kullanılmaktadır."
+            },
+            "dionysos-tapinagi": {
+                baslik: "Dionysos Tapınağı",
+                kategori: "Tarihi Yerler",
+                geriSayfa: "tarihi-yerler.html",
+                gorsel: "dionysos2.webp",
+                ucret: "0 TL (Ücretsiz açık alan kalıntıları).",
+                saatler: "Gün boyu açık (Gündüz saatleri önerilir.)",
+                uzaklik: "1.5 km (Merkez çevresi)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Dionysos+Tapinagi+Bodrum",
+                hakkinda: "Antik Halikarnas dönemine tarihlenen tapınak kalıntıları, dönemin dini mimarisi ve kent dokusu hakkında fikir verir. Merkezdeki diğer tarihi duraklarla birlikte kısa bir yürüyüş rotasına eklenebilir."
+            },
+            "myndos-kapisi": {
+                baslik: "Myndos Kapısı",
+                kategori: "Tarihi Yerler",
+                geriSayfa: "tarihi-yerler.html",
+                gorsel: "myndos-kapisi.jpg",
+                ucret: "0 TL (Ücretsiz açık hava noktası).",
+                saatler: "7/24 açık (Açık hava kalıntı alanı)",
+                uzaklik: "2.5 km (Gümbet yönü)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Myndos+Kapisi+Bodrum",
+                hakkinda: "Kral Mausolos'un yaptırdığı antik Halikarnas surlarının batı girişi olan Myndos Kapısı, Büyük İskender kuşatmasına sahne olmuş önemli bir savunma noktasıdır. Günümüzde iki kule temeli ve sur izleri görülebilir."
+            },
+            "iassos": {
+                baslik: "İassos Antik Kenti",
+                kategori: "Tarihi Yerler",
+                geriSayfa: "tarihi-yerler.html",
+                gorsel: "iassos-antik-kenti-01.jpg",
+                ucret: "Açık hava ören yeri; MüzeKart (300 TL) ve bakanlık gişe kuralları kontrol edilmelidir. Kıyıdaki balıkçı molası ~800 - 2.000 TL.",
+                saatler: "Genellikle 08:30 - 17:30",
+                uzaklik: "48 km (Kıyıkışlacık / Milas yönü)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Iassos+Antik+Kenti",
+                hakkinda: "Güllük Körfezi kıyısında yer alan İassos; agora, bouleuterion, tiyatro ve kıyı surlarıyla öne çıkan köklü bir Karya kentidir. Sakin atmosferi ve denizle iç içe kalıntılarıyla günübirlik keşifler için uygundur."
+            },
+
+            /* --- SANAT MEKANLARI (sanat.html) --- */
+            "zeki-muren-sanat-muzesi": {
+                baslik: "Zeki Müren Sanat Müzesi",
+                kategori: "Sanat",
+                geriSayfa: "sanat.html",
+                gorsel: "zeki-muren-sanat-muzesi.jpg",
+                ucret: "MüzeKart geçerli (Mobil MüzeKart 300 TL; 18 yaş altı ve 65 yaş üstü T.C. vatandaşları ücretsiz). Kart yoksa gişe/sezonluk tarife uygulanır.",
+                saatler: "Yaz: 08:30 - 19:00 / Kış: 08:30 - 17:30 (Pazartesi günleri kapalı olabilir.)",
+                uzaklik: "1.5 km (Kumbahçe / Zeki Müren Cd.)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Zeki+Muren+Sanat+Muzesi+Bodrum",
+                hakkinda: "Sanatçının hayatının son dönemini geçirdiği iki katlı ev, 2000 yılında müzeye dönüştürülmüştür. Sahne kostümleri, ödülleri, mektupları ve kişisel eşyaları orijinal düzeni korunarak sergilenir."
+            },
+            "dibeklihan-kultur-ve-sanat-koyu": {
+                baslik: "Dibeklihan Kültür ve Sanat Köyü",
+                kategori: "Sanat",
+                geriSayfa: "sanat.html",
+                gorsel: "dibeklihan.jpg",
+                ucret: "Yerleşke girişi 0 TL; özel sergiler ~150 - 400 TL, kafe/yeme-içme ortalama 400 - 1.200 TL.",
+                saatler: "Genellikle 10:00 - 22:00 (Sezona göre değişebilir.)",
+                uzaklik: "12 km (Ortakent / Yakaköy)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Dibeklihan+Kultur+ve+Sanat+Koyu",
+                hakkinda: "Taş mimarisi, avluları ve sanat galerileriyle öne çıkan yerleşke; yıl boyunca sergi, atölye ve konserlere ev sahipliği yapar. Yöresel el sanatları dükkanlarını gezmek ve dinlenmek için keyifli bir duraktır."
+            },
+            "inspera-bodrum": {
+                baslik: "Inspera Bodrum",
+                kategori: "Sanat",
+                geriSayfa: "sanat.html",
+                gorsel: "inspera-bodrum.jpg",
+                ucret: "Sergi ve atölyeler ~200 - 750 TL; tiyatro, konser ve gösteri biletleri 600 - 3.500 TL aralığında değişir.",
+                saatler: "Genellikle 09:00 - 22:00 (Etkinlik saatlerine göre uzayabilir.)",
+                uzaklik: "9 km (Ortakent)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Inspera+Bodrum",
+                hakkinda: "Tiyatro, konser, sinema, sergi salonları ve atölyeleri tek çatı altında toplayan çağdaş kültür-sanat merkezidir. Hem yetişkinler hem çocuklar için düzenli etkinlik takvimine sahiptir."
+            },
+            "arthill": {
+                baslik: "Arthill",
+                kategori: "Sanat",
+                geriSayfa: "sanat.html",
+                gorsel: "arthill.jpg",
+                ucret: "Özel müze; bireysel girişler genellikle 250 - 750 TL bandında (ziyaret öncesi teyit edilmelidir).",
+                saatler: "Randevu veya sezonluk programa göre (Genellikle 11:00 - 18:00).",
+                uzaklik: "16 km (Alazeytin / Yalıkavak-Konacık hattı çevresi)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Arthill+Ender+Guzey+Muzesi+Bodrum",
+                hakkinda: "Sanatçı Ender Güzey tarafından kurulan özel müze ve sanat alanı; resim, heykel ve enstalasyon çalışmalarını doğal çevreyle buluşturur. Sakin atmosferi ve özgün mimarisiyle dikkat çeker."
+            },
+            "osmanli-tersanesi": {
+                baslik: "Osmanlı Tersanesi",
+                kategori: "Sanat",
+                geriSayfa: "sanat.html",
+                gorsel: "osmanli-tersanesi.jpg",
+                ucret: "Karma sergiler 0 TL; özel bienal/etkinlik girişleri ~150 - 500 TL.",
+                saatler: "Genellikle 09:00 - 18:00",
+                uzaklik: "1 km (Bodrum Marina yanı)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Bodrum+Osmanli+Tersanesi+Sanat+Galerisi",
+                hakkinda: "Tarihi tersane binası günümüzde çağdaş sanat sergilerine, söyleşilere ve kültürel buluşmalara ev sahipliği yapar. Deniz kenarındaki konumuyla hem tarihi hem sanatsal bir ziyaret sunar."
+            },
+            "kusad-art-gallery": {
+                baslik: "Küsad Art Gallery",
+                kategori: "Sanat",
+                geriSayfa: "sanat.html",
+                gorsel: "kusad-art-gallery.jpg",
+                ucret: "0 TL (Galeri gezisi ücretsiz; eser alımları bütçeye bağlı).",
+                saatler: "Genellikle 10:00 - 19:00 (Sergi takvimine göre değişebilir.)",
+                uzaklik: "1 km (Bodrum Merkez)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Kusad+Art+Gallery+Bodrum",
+                hakkinda: "Farklı disiplinlerden yerel ve ulusal sanatçıların eserlerini bir araya getiren galeri, dönemsel sergileriyle Bodrum'un kültür hayatına katkı sağlar."
+            },
+            "mona-titti-art-gallery": {
+                baslik: "Mona Titti Art Gallery",
+                kategori: "Sanat",
+                geriSayfa: "sanat.html",
+                gorsel: "mona-titti-art-gallery.jpg",
+                ucret: "0 TL (Galeri gezisi ücretsiz).",
+                saatler: "Genellikle 10:00 - 19:00",
+                uzaklik: "1 km (Bodrum Merkez)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Mona+Titti+Art+Gallery+Bodrum",
+                hakkinda: "Çağdaş sanat eserlerine ve karma sergilere yer veren galeri, Bodrum merkezde yürüyerek ulaşılabilecek samimi bir sanat durağıdır."
+            },
+            "atolye-2sis": {
+                baslik: "Atölye2İs",
+                kategori: "Sanat",
+                geriSayfa: "sanat.html",
+                gorsel: "atolye-2sis.jpg",
+                ucret: "Gezi 0 TL; atölye katılımı ~600 - 1.800 TL, el yapımı ürün/takı 300 - 2.500 TL.",
+                saatler: "Genellikle 10:00 - 20:00 (Yaz sezonunda daha geç kapanabilir.)",
+                uzaklik: "22 km (Gündoğan)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Atolye2is+Gundogan+Bodrum",
+                hakkinda: "Gündoğan'da pek çok sanatçının seramik, takı, resim ve el emeği tasarımlarını bir arada sergilediği atölye ve galeri noktasıdır."
+            },
+            "turhan-selcuk-karikaturlu-ev": {
+                baslik: "Turhan Selçuk Karikatürlü Ev",
+                kategori: "Sanat",
+                geriSayfa: "sanat.html",
+                gorsel: "karikaturlu-ev.jpg",
+                ucret: "0 TL (Ücretsiz kültür evi ziyareti).",
+                saatler: "Genellikle 09:00 - 18:00 (Hafta içi açık; hafta sonu kontrol ediniz.)",
+                uzaklik: "1.5 km (Bodrum Merkez)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Turhan+Selcuk+Karikaturlu+Ev+Bodrum",
+                hakkinda: "Türk karikatür sanatının usta ismi Turhan Selçuk'un anısını yaşatmak amacıyla açılan kültür evidir. Çizim sergileri, atölyeler ve karikatür etkinliklerine ev sahipliği yapar."
+            },
+
+            /* --- PLAJLAR (plajlar.html) --- */
+            "kumbahce-plaji": {
+                baslik: "Kumbahçe Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "kumbahce.jpg",
+                ucret: "Halk alanı 0 TL; şezlong/şemsiye ~400 - 1.000 TL, sahil işletmesiyle 800 - 1.800 TL.",
+                saatler: "7/24 açık (İşletmeler genellikle 08:00 - 20:00)",
+                uzaklik: "1 km (Bodrum Merkez)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Kumbahce+Plaji+Bodrum",
+                hakkinda: "Bodrum Kalesi manzarasına karşı denize girilebilen Kumbahçe, merkeze yürüme mesafesinde olmasıyla öne çıkar. Gün batımında sahil yürüyüşü ve akşam yemeği için de sıkça tercih edilir."
+            },
+            "gumbet-plaji": {
+                baslik: "Gümbet Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "gumbet.jpg",
+                ucret: "Halk alanı 0 TL; şezlong seti ~500 - 1.200 TL, su sporları 1.000 - 3.500 TL.",
+                saatler: "7/24 açık (İşletmeler genellikle 08:00 - 20:00)",
+                uzaklik: "4 km (Gümbet)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Gumbet+Plaji+Bodrum",
+                hakkinda: "Geniş kumsalı, sığ denizi ve su sporları olanaklarıyla bilinen Gümbet, hareketli bir sahil atmosferi sunar. Sabah saatlerinde daha sakin bir yüzme deneyimi yakalanabilir."
+            },
+            "bardakci-koyu-plaji": {
+                baslik: "Bardakçı Koyu Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "bardakci.jpg",
+                ucret: "İşletme/tesis girişi genellikle 1.200 - 3.000 TL (sezon ve harcama limitine göre değişir).",
+                saatler: "Genellikle 08:30 - 19:30",
+                uzaklik: "2.5 km (Merkez - Gümbet arası)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Bardakci+Koyu+Bodrum",
+                hakkinda: "Küçük ve korunaklı koy yapısıyla merkeze en yakın yüzme noktalarından biridir. Berrak suyu ve tekne manzarasıyla dikkat çeker."
+            },
+            "bitez-halk-plaji": {
+                baslik: "Bitez Halk Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "bitez.jpg",
+                ucret: "Halk alanı 0 TL; belediye/işletme şezlong ~350 - 900 TL, sahil kafeleriyle 750 - 1.700 TL.",
+                saatler: "7/24 açık (İşletmeler 08:00 - 20:00)",
+                uzaklik: "7 km (Bitez)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Bitez+Halk+Plaji+Bodrum",
+                hakkinda: "Mandalina bahçelerinin gölgesine açılan sakin sahil şeridiyle ailelerin en çok tercih ettiği Bodrum plajlarındandır. Sığ denizi ve yürüyüş yoluyla rahat bir gün geçirmeni sağlar."
+            },
+            "ortakent-plaji": {
+                baslik: "Ortakent Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "ortakent.jpg",
+                ucret: "Halk alanı 0 TL; özel plaj şezlong/giriş 600 - 1.800 TL.",
+                saatler: "7/24 açık",
+                uzaklik: "11 km (Ortakent)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Ortakent+Plaji+Bodrum",
+                hakkinda: "Yarımadanın en uzun ve geniş sahillerinden birine sahip olan Ortakent, temiz denizi ve düzenli kıyı yapısıyla bilinir."
+            },
+            "yahsi-plaji": {
+                baslik: "Yahşi Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "yahsi.jpg",
+                ucret: "Halk alanı 0 TL; özel tesis/şezlong 600 - 1.900 TL.",
+                saatler: "7/24 açık",
+                uzaklik: "12 km (Ortakent - Yahşi)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Yahsi+Plaji+Bodrum",
+                hakkinda: "Ortakent koyunun devamında yer alan Yahşi, berrak suyu ve kumsal yapısıyla yaz aylarında en yoğun ilgi gören duraklardan biridir."
+            },
+            "yalikavak-halk-plaji": {
+                baslik: "Yalıkavak Halk Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "yalikavak.jpg",
+                ucret: "Halk alanı 0 TL; kendi havlunla ~0 - 300 TL (ulaşım/atıştırmalık), şezlonglu ~500 - 1.200 TL.",
+                saatler: "7/24 açık (İşletmeler genellikle 08:00 - 20:00)",
+                uzaklik: "18 km (Yalıkavak)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Yalikavak+Halk+Plaji+Bodrum",
+                hakkinda: "Yalıkavak merkezine yakın konumdaki plaj, geniş kıyı şeridi ve ferah deniziyle öne çıkar. Öğleden sonraları esintisiyle serin bir ortam sunar."
+            },
+            "turkbuku-sahili": {
+                baslik: "Türkbükü Sahili",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "turkbuku.jpg",
+                ucret: "İskele/beach işletmelerinde giriş veya harcama limiti genellikle 3.000 - 8.000+ TL.",
+                saatler: "Genellikle 09:00 - 21:00",
+                uzaklik: "22 km (Türkbükü)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Turkbuku+Sahili+Bodrum",
+                hakkinda: "Ahşap iskeleleri, sakin koy suyu ve yazlık sosyal yaşamıyla tanınan Türkbükü, özellikle yaz sezonunda oldukça hareketlidir."
+            },
+            "gundogan-halk-plaji": {
+                baslik: "Gündoğan Halk Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "gundogan.jpg",
+                ucret: "Halk alanı 0 TL; çevredeki işletmelerle 400 - 1.200 TL.",
+                saatler: "7/24 açık",
+                uzaklik: "23 km (Gündoğan)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Gundogan+Halk+Plaji+Bodrum",
+                hakkinda: "Rüzgârdan nispeten korunaklı koy yapısıyla sabah saatlerinde çarşaf gibi bir deniz sunar. Daha sakin bir Bodrum deneyimi arayanlar için uygundur."
+            },
+            "gumusluk-plaji": {
+                baslik: "Gümüşlük Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "gumusluk.jpg",
+                ucret: "Halk alanı 0 TL; şezlong 450 - 1.100 TL, sahil yemekleriyle 1.000 - 2.500 TL.",
+                saatler: "7/24 açık",
+                uzaklik: "23 km (Gümüşlük)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Gumusluk+Plaji+Bodrum",
+                hakkinda: "Tavşan Adası manzarası ve gün batımındaki büyüleyici ışığıyla bilinen Gümüşlük, hem denize girmek hem akşam sahil yürüyüşü yapmak için idealdir."
+            },
+            "turgutreis-gunbatimi-plaji": {
+                baslik: "Turgutreis Günbatımı Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "turgutreis.jpg",
+                ucret: "Halk alanı 0 TL; sahil kafe/şezlong harcamasıyla 300 - 900 TL.",
+                saatler: "7/24 açık",
+                uzaklik: "20 km (Turgutreis)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Turgutreis+Gunbatimi+Plaji+Bodrum",
+                hakkinda: "Batıya bakan konumu sayesinde Bodrum'da gün batımının en net izlendiği sahillerdendir. Uzun sahil şeridi yürüyüş ve bisiklet için de uygundur."
+            },
+            "karaincir-koyu-plaji": {
+                baslik: "Karaincir Koyu Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "karaincir.jpg",
+                ucret: "Halk bölümü 0 TL; özel işletme şezlong/tesis 700 - 1.800 TL.",
+                saatler: "Genellikle 08:00 - 20:00",
+                uzaklik: "22 km (Akyarlar)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Karaincir+Koyu+Plaji+Bodrum",
+                hakkinda: "İnce altın sarısı kumu ve sığ deniziyle özellikle çocuklu ailelerin favori duraklarından biridir."
+            },
+            "akyarlar-sahili": {
+                baslik: "Akyarlar Sahili",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "akyarlar.jpg",
+                ucret: "Halk alanı 0 TL; sahil işletmeleri/sörf ekipmanı 500 - 2.200 TL.",
+                saatler: "7/24 açık",
+                uzaklik: "23 km (Akyarlar)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Akyarlar+Sahili+Bodrum",
+                hakkinda: "Kos Adası karşısındaki konumu, serin ve berrak suyuyla öne çıkar. Rüzgâr sörfü tutkunlarının da sıkça tercih ettiği bir bölgedir."
+            },
+            "torba-halk-plaji": {
+                baslik: "Torba Halk Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "torba.jpg",
+                ucret: "Halk alanı 0 TL; şezlong ve çevre işletmeleriyle 500 - 1.600 TL.",
+                saatler: "Genellikle 08:00 - 20:00",
+                uzaklik: "6 km (Torba)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Torba+Halk+Plaji+Bodrum",
+                hakkinda: "Çam ağaçlarıyla çevrili huzurlu koyda yer alan Torba, merkeze yakın ama kalabalıktan uzak bir yüzme molası sunar."
+            },
+
+            /* --- INDEX.HTML KISA ALIAS & RESTORAN KARTLARI --- */
+            "bitez-plaji": {
+                baslik: "Bitez Plajı",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "bitez-plaji.jpg",
+                ucret: "Halk alanı 0 TL; şezlong/işletmeler 350 - 1.700 TL.",
+                saatler: "7/24 açık (İşletmeler 08:00 - 20:00)",
+                uzaklik: "7 km (Bitez)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Bitez+Plaji+Bodrum",
+                hakkinda: "Uzun sahil şeridi, sakin denizi ve kıyı boyunca sıralanan mekanlarıyla keyifli bir sahil rotasıdır."
+            },
+            "gumusluk": {
+                baslik: "Gümüşlük",
+                kategori: "Plajlar",
+                geriSayfa: "plajlar.html",
+                gorsel: "gumusluk.jpg",
+                ucret: "Halk alanı 0 TL; kıyı keyfi ve akşam harcamaları 600 - 2.500 TL.",
+                saatler: "7/24 açık",
+                uzaklik: "23 km (Gümüşlük)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Gumusluk+Bodrum",
+                hakkinda: "Sakin atmosferi, sahil yürüyüş hattı ve gün batımı manzarasıyla bilinen özel Bodrum beldesidir."
+            },
+            "orfoz-restoran": {
+                baslik: "Orfoz Restoran",
+                kategori: "Restoranlar",
+                geriSayfa: "index.html",
+                gorsel: "orfoz-restoran.jpg",
+                ucret: "Kişi başı ortalama 4.500 - 9.000+ TL (menü ve içeceğe göre değişir).",
+                saatler: "Rezervasyonlu (Genellikle akşam servisi)",
+                uzaklik: "1.5 km (Kumbahçe)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Orfoz+Restoran+Bodrum",
+                hakkinda: "Kumbahçe sahil hattında deniz manzarası ve özenli deniz ürünleri mutfağıyla öne çıkan köklü bir adrestir."
+            },
+            "kismet-lokantasi": {
+                baslik: "Kısmet Lokantası",
+                kategori: "Restoranlar",
+                geriSayfa: "index.html",
+                gorsel: "kismet-lokantasi.jpg",
+                ucret: "Kişi başı ortalama 550 - 1.300 TL (zeytinyağlı, ana yemek ve tatlı).",
+                saatler: "Genellikle 11:30 - 16:00 (Öğle servisi ağırlıklı)",
+                uzaklik: "5 km (Konacık)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Kismet+Lokantasi+Konacik+Bodrum",
+                hakkinda: "Konacık'ta zeytinyağlıları, ev yemekleri ve klasik esnaf lokantası çizgisiyle bilinen sevilen bir duraktır."
+            },
+            "bagarasi-bitez": {
+                baslik: "Bağarası",
+                kategori: "Restoranlar",
+                geriSayfa: "index.html",
+                gorsel: "bagarasi-bitez.jpg",
+                ucret: "Kişi başı ortalama 2.000 - 4.500 TL (meze ve ana yemek seçimine göre değişir).",
+                saatler: "Genellikle 12:00 - 23:00",
+                uzaklik: "7 km (Bitez)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Bagarasi+Bitez+Bodrum",
+                hakkinda: "Bitez'de bahçe atmosferi ve meze çeşitleriyle keyifli sofralar sunan öne çıkan mekanlardan biridir."
+            },
+            "gumusluk-balik-evi": {
+                baslik: "Gümüşlük Balık Evi",
+                kategori: "Restoranlar",
+                geriSayfa: "index.html",
+                gorsel: "gumusluk-balik-evi.jpg",
+                ucret: "Kişi başı ortalama 2.200 - 5.500+ TL (deniz ürünleri ve kişi sayısına göre değişir).",
+                saatler: "Genellikle 12:00 - 23:30",
+                uzaklik: "23 km (Gümüşlük)",
+                harita: "https://www.google.com/maps/search/?api=1&query=Gumusluk+Balik+Evi+Bodrum",
+                hakkinda: "Gümüşlük kıyısında gün batımı manzarası, deniz ürünleri ve klasik Ege sofrasıyla bilinen sahil mekanıdır."
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const mekanId = params.get("mekan") || "bodrum-kalesi";
+        const mekan = MEKANLAR[mekanId] || MEKANLAR["bodrum-kalesi"];
+
+        document.title = mekan.baslik + " - Bodrum Gezi & Bütçe";
+        document.getElementById("mekan-baslik").textContent = mekan.baslik;
+        document.getElementById("mekan-alt-baslik").textContent = mekan.baslik;
+        document.getElementById("mekan-gorsel").src = mekan.gorsel;
+        document.getElementById("mekan-gorsel").alt = mekan.baslik;
+        document.getElementById("mekan-hakkinda").textContent = mekan.hakkinda;
+        document.getElementById("mekan-kategori").textContent = mekan.kategori;
+        document.getElementById("mekan-ucret").textContent = mekan.ucret;
+        document.getElementById("mekan-saatler").textContent = mekan.saatler;
+        document.getElementById("mekan-uzaklik").textContent = mekan.uzaklik;
+        document.getElementById("mekan-harita").href = mekan.harita;
+
+        const geriLink = document.getElementById("geri-don-link");
+        geriLink.href = mekan.geriSayfa;
+        geriLink.textContent = mekan.kategori + " Sayfasına Dön";
+
+        const FAVORILER_KEY = "bodrum_favori_mekanlar";
+        const favoriBtn = document.getElementById("favori-btn");
+
+        function favorileriOku() {
+            try {
+                const raw = localStorage.getItem(FAVORILER_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function butonuGuncelle() {
+            const favoriler = favorileriOku();
+            const ekliMi = favoriler.includes(mekanId);
+            favoriBtn.textContent = ekliMi ? "♥ Favorilerden Çıkar" : "♡ Favorilere Ekle";
+        }
+
+        favoriBtn.addEventListener("click", () => {
+            const favoriler = favorileriOku();
+            const idx = favoriler.indexOf(mekanId);
+            if (idx > -1) favoriler.splice(idx, 1);
+            else favoriler.push(mekanId);
+            try {
+                localStorage.setItem(FAVORILER_KEY, JSON.stringify(favoriler));
+            } catch {}
+            butonuGuncelle();
+        });
+
+        butonuGuncelle();
+
+        const ETKILESIM_KEY = "bodrum_mekan_etkilesim";
+
+        function tumEtkilesimleriOku() {
+            try {
+                const raw = localStorage.getItem(ETKILESIM_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch {
+                return {};
+            }
+        }
+
+        function mekanEtkilesiminiOku(id) {
+            const tum = tumEtkilesimleriOku();
+            if (!tum[id]) {
+                tum[id] = { evet: 0, hayir: 0, yorumlar: [] };
+            }
+            return tum[id];
+        }
+
+        function mekanEtkilesiminiKaydet(id, veri) {
+            const tum = tumEtkilesimleriOku();
+            tum[id] = veri;
+            try {
+                localStorage.setItem(ETKILESIM_KEY, JSON.stringify(tum));
+            } catch {}
+        }
+
+        function durumAlaniniGuncelle() {
+            const veri = mekanEtkilesiminiOku(mekanId);
+            const toplam = veri.evet + veri.hayir;
+            const ozetEl = document.getElementById("durum-ozet-metni");
+
+            if (toplam === 0) {
+                ozetEl.textContent = "Henüz bildirim yapılmadı. İlk oyu sen ver!";
+            } else {
+                ozetEl.textContent = `Güncel bildirimler: ${veri.evet} kişi "Mevcut", ${veri.hayir} kişi "Kapandı" dedi.`;
+            }
+        }
+
+        function yildizMetni(puan) {
+            const p = Math.max(1, Math.min(5, Number(puan) || 5));
+            return "★".repeat(p) + "☆".repeat(5 - p);
+        }
+
+        function yorumAlaniniGuncelle() {
+            const veri = mekanEtkilesiminiOku(mekanId);
+            const listeEl = document.getElementById("yorum-listesi");
+            const bosEl = document.getElementById("yorum-bos-mesaj");
+            const sayiEl = document.getElementById("yorum-sayisi");
+            const ortEl = document.getElementById("ortalama-puan");
+
+            sayiEl.textContent = String(veri.yorumlar.length);
+            listeEl.innerHTML = "";
+
+            if (veri.yorumlar.length === 0) {
+                ortEl.textContent = "-";
+                bosEl.classList.remove("gizli");
+                return;
+            }
+
+            bosEl.classList.add("gizli");
+            const toplamPuan = veri.yorumlar.reduce((t, y) => t + Number(y.puan || 0), 0);
+            ortEl.textContent = `${(toplamPuan / veri.yorumlar.length).toFixed(1)} / 5`;
+
+            [...veri.yorumlar].reverse().forEach((yorum) => {
+                const kart = document.createElement("article");
+                kart.className = "populer-kart";
+                kart.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+                        <strong>${yorum.yazar}</strong>
+                        <span>${yildizMetni(yorum.puan)} (${yorum.puan}/5)</span>
+                    </div>
+                    <p class="populer-ozet" style="margin-top:0.5rem;"></p>
+                    <small style="opacity:0.75;">${yorum.tarih}</small>
+                `;
+                kart.querySelector("p").textContent = yorum.metin;
+                listeEl.appendChild(kart);
+            });
+        }
+
+        document.getElementById("durum-evet-btn").addEventListener("click", () => {
+            const veri = mekanEtkilesiminiOku(mekanId);
+            veri.evet += 1;
+            mekanEtkilesiminiKaydet(mekanId, veri);
+            durumAlaniniGuncelle();
+        });
+
+        document.getElementById("durum-hayir-btn").addEventListener("click", () => {
+            const veri = mekanEtkilesiminiOku(mekanId);
+            veri.hayir += 1;
+            mekanEtkilesiminiKaydet(mekanId, veri);
+            durumAlaniniGuncelle();
+        });
+
+        document.getElementById("yorum-formu").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const yazarInput = document.getElementById("yorum-yazar");
+            const puanInput = document.getElementById("yorum-puan");
+            const metinInput = document.getElementById("yorum-metin");
+
+            const metin = metinInput.value.trim();
+            if (!metin) return;
+
+            const veri = mekanEtkilesiminiOku(mekanId);
+            veri.yorumlar.push({
+                yazar: yazarInput.value.trim() || "Ziyaretçi",
+                puan: Number(puanInput.value) || 5,
+                metin,
+                tarih: new Date().toLocaleDateString("tr-TR")
+            });
+
+            mekanEtkilesiminiKaydet(mekanId, veri);
+            yazarInput.value = "";
+            puanInput.value = "5";
+            metinInput.value = "";
+            yorumAlaniniGuncelle();
+        });
+
+        durumAlaniniGuncelle();
+        yorumAlaniniGuncelle();
+    </script>
+</body>
+</html>

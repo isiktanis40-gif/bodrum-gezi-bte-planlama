@@ -3,175 +3,836 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gezi ve Bütçe Planlayıcı</title>
+    <title>Bodrum Gezi &amp; Bütçe</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="sayfa-kapsayici">
+<body class="ana-sayfa">
+    <div class="sayfa-kapsayici" id="sayfa-basi">
         <header class="ust-baslik">
-            <h1>Gezi &amp; Bütçe Planlarınızı Yapın</h1>
+            <h1>Bodrum Gezi &amp; Bütçe</h1>
         </header>
 
         <div class="arama-alani">
-            <input type="text" class="arama-kutusu" placeholder="Ara...">
+            <input type="search" id="mekan-arama" class="arama-kutusu" placeholder="Mekan veya kategori ara..." aria-label="Mekan veya kategori ara">
+            <button type="button" id="rastgele-btn" class="ana-buton">🎲 Kararsızım, Öner!</button>
+            <button type="button" id="temizle-btn" class="temizle-buton gizli">Filtreleri Temizle</button>
         </div>
 
-        <!-- Karşılama alanı -->
+        <div id="rastgele-sonuc" class="secim-ozeti gizli" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+            <span id="rastgele-metin"></span>
+            <a id="rastgele-link" href="#" class="listele-buton">Mekana Git →</a>
+        </div>
+
+        <section class="bolum gizli" id="arama-sonuclari-bolumu" aria-live="polite">
+            <h2 class="bolum-basligi populer-bolum-basligi">Arama Sonuçları (<span id="arama-sonuc-sayisi">0</span>)</h2>
+            <div id="arama-sonuclari-grid" class="mekan-grid"></div>
+            <p id="arama-bos-mesaj" class="favori-bos-mesaj gizli">Aramanla eşleşen mekan veya kategori bulunamadı.</p>
+        </section>
+
         <section class="bolum karsilama-kutusu">
-            <p class="alt-baslik">Bodrum'da zevkine ve bütçene göre mekan keşfet</p>
-            <span class="karsilama-notu">Önce Mekanlar ve Bütçe adımlarını seç, ardından listeye geç.</span>
+            <h2 class="alt-baslik">Hoş geldin</h2>
+            <p class="karsilama-notu">Bodrum'daki yerleri keşfetmek ve bütçene uygun plan yapmak için aşağıdan seçim yapabilirsin.</p>
         </section>
 
-        <!-- Mekanlar ve Bütçe kontrol alanı -->
+        <!-- Hızlı İstatistik / Özet Bandı -->
         <section class="bolum">
-            <div class="filtre-ust-bar">
-                <button type="button" class="ana-buton mekanlar-buton">Mekanlar</button>
-                <button type="button" class="ana-buton butce-buton">Bütçe</button>
+            <div class="rota-listesi">
+                <div class="rota-kart" style="text-align:center;">
+                    <h3 class="rota-baslik">40+</h3>
+                    <p class="rota-ozet">Gezilecek Mekan</p>
+                </div>
+                <div class="rota-kart" style="text-align:center;">
+                    <h3 class="rota-baslik">4</h3>
+                    <p class="rota-ozet">Hazır Rota</p>
+                </div>
+                <div class="rota-kart" style="text-align:center;">
+                    <h3 class="rota-baslik">8</h3>
+                    <p class="rota-ozet">Kategori</p>
+                </div>
+                <div class="rota-kart" style="text-align:center;">
+                    <h3 class="rota-baslik">Güncel</h3>
+                    <p class="rota-ozet">Bütçe Bantları</p>
+                </div>
             </div>
-
-            <!-- Mekanlar butonuna basılınca açılan kategoriler -->
-            <div class="kategori-listesi gizli">
-                <button type="button" class="kategori-karti">
-                    <span>Restoran</span>
-                </button>
-                <button type="button" class="kategori-karti">
-                    <span>Plaj</span>
-                </button>
-                <button type="button" class="kategori-karti">
-                    <span>Müze</span>
-                </button>
-                <button type="button" class="kategori-karti">
-                    <span>Koy</span>
-                </button>
-                <button type="button" class="kategori-karti">
-                    <span>Tarihi Yerler</span>
-                </button>
-                <button type="button" class="kategori-karti">
-                    <span>Aktivite-Eğlence</span>
-                </button>
-            </div>
-
-            <!-- Bütçe butonuna basılınca açılan fiyat aralıkları -->
-            <div class="butce-listesi gizli">
-                <button type="button" class="butce-butonu">0-500</button>
-                <button type="button" class="butce-butonu">500-2000</button>
-                <button type="button" class="butce-butonu">2000-5000</button>
-                <button type="button" class="butce-butonu">5000-10000</button>
-                <button type="button" class="butce-butonu">10000+</button>
-            </div>
-
-            <p class="butce-notu">Seçtiğin bütçe aralığını yemek, ulaşım ve giriş ücretlerini birlikte düşünerek belirlemen planını daha gerçekçi yapar.</p>
-
-            <!-- Anlık seçim özet satırı -->
-            <div class="secim-ozeti">
-                <span>Seçim:</span>
-                <strong class="secim-metni">Henüz kategori veya bütçe seçilmedi</strong>
-            </div>
-
-            <!-- Seçim sonrası yeni sayfaya geçiş butonu/bağlantısı -->
-            <a href="mekanlar.html" class="listele-buton">Seçilen Mekanları Gör</a>
         </section>
 
-        <!-- Popüler mekanlar -->
-        <section class="bolum">
-            <h2 class="bolum-basligi">Popüler Mekanlar</h2>
-
-            <a href="gumusluk-sahil.html" class="populer-kart-link">
-                <article class="populer-kart">
-                    <img src="bodrumgümüşlük sahil.jpg" alt="Gümüşlük sahil" class="populer-gorsel">
-                    <h3 class="populer-baslik">Gümüşlük sahil</h3>
-                    <p class="populer-ozet">Sakin atmosferi, taş kıyıları ve gün batımı manzarasıyla öne çıkan keyifli bir sahil bölgesi.</p>
-                </article>
-            </a>
-
-            <a href="bodrum-kalesi.html" class="populer-kart-link">
-                <article class="populer-kart">
-                    <img src="BodrumCastlesoutheast.jpg" alt="Bodrum Kalesi" class="populer-gorsel">
-                    <h3 class="populer-baslik">Bodrum Kalesi</h3>
-                    <p class="populer-ozet">Deniz manzarası, tarihi kuleleri ve sergi alanlarıyla Bodrum'un en bilinen simge yapılarından biri.</p>
-                </article>
-            </a>
-
-            <a href="turkbuku-koyu.html" class="populer-kart-link">
-                <article class="populer-kart">
-                    <img src="view-of-turkbuku-bay-1024x768.jpg" alt="Türkbükü Koyu" class="populer-gorsel">
-                    <h3 class="populer-baslik">Türkbükü Koyu</h3>
-                    <p class="populer-ozet">Berrak suyu, hareketli sahil hattı ve yaz akşamlarına eşlik eden canlı ortamıyla dikkat çeken koy.</p>
-                </article>
-            </a>
-
-            <a href="antik-tiyatro.html" class="populer-kart-link">
-                <article class="populer-kart">
-                    <img src="antik-tiyatro.webp" alt="Bodrum Antik Tiyatrosu" class="populer-gorsel">
-                    <h3 class="populer-baslik">Bodrum Antik Tiyatrosu</h3>
-                    <p class="populer-ozet">Yamaç üzerine kurulu taş oturma sıraları ve şehir manzarasıyla antik dönemin izlerini taşıyan durak.</p>
-                </article>
-            </a>
-
-            <a href="bitez-plaji.html" class="populer-kart-link">
-                <article class="populer-kart">
-                    <img src="bitez-plaji-mugla-2.jpg" alt="Bitez Plajı" class="populer-gorsel">
-                    <h3 class="populer-baslik">Bitez Plajı</h3>
-                    <p class="populer-ozet">Uzun sahil şeridi, sığ denizi ve gölgelik alanlarıyla rahat bir deniz günü sunan plaj.</p>
-                </article>
-            </a>
-        </section>
-        <!-- Bodrum tanıtım alanı -->
-        <section class="bolum bodrum-tanitim-kutusu">
-            <h2 class="bolum-basligi bodrum-tanitim-basligi">Bodrum'u Keşfet</h2>
-            <p class="bodrum-tanitim-metni">
-                Ege'nin berrak koyları, tarihi kalıntıları, taş sokakları ve gün batımı manzaralarıyla Bodrum; hem sakin bir deniz tatili hem de hareketli akşamlar arayanlara farklı seçenekler sunar. İster bütçe dostu bir rota oluşturmak iste ister daha özel bir plan yapmak, önce kategori ve bütçeni seçerek sana en uygun durakları kolayca listeleyebilirsin.
+        <section class="bolum ipucu-kutusu">
+            <h2 class="alt-baslik">Müzekart &amp; Bütçe İpucu</h2>
+            <p class="karsilama-notu">
+                Devlet müze ve ören yerlerinde Müzekart avantajını değerlendirebilir; <strong>0-500 TL</strong> bandını ücretsiz/müze odaklı gezilere, <strong>500-2000 TL</strong> bandını kültür-sanat ve günlük yeme-içmeye, <strong>2000-5000 TL</strong> ve <strong>5000+ TL</strong> bantlarını ise kapsamlı restoran, etkinlik ve özel planlara göre düşünebilirsin.
             </p>
         </section>
+
+        <section class="bolum favoriler-bar">
+            <button type="button" id="favoriler-toggle-btn" class="favoriler-toggle-btn" aria-expanded="false" aria-controls="favoriler-panel">
+                <span>Favorilerim (<span id="favori-sayisi">0</span>)</span>
+                <span id="favoriler-ok">▾</span>
+            </button>
+
+            <div id="favoriler-panel" class="favoriler-panel gizli">
+                <div id="favoriler-listesi" class="favoriler-grid"></div>
+                <p id="favori-bos-mesaj" class="favori-bos-mesaj">Henüz favori mekan eklemedin. Kartlardaki kalp simgesine tıklayarak favorilerine ekleyebilirsin.</p>
+            </div>
+        </section>
+
+        <section class="bolum">
+            <div class="filtre-ust-bar">
+                <button type="button" id="mekanlar-btn" class="ana-buton">Mekanlar</button>
+                <button type="button" id="butce-btn" class="ana-buton">Bütçe</button>
+            </div>
+
+            <div id="kategori-alani" class="gizli">
+                <div class="kategori-listesi">
+                    <button type="button" class="kategori-karti" data-kategori="tarihi-yerler.html">Tarihi Yerler</button>
+                    <button type="button" class="kategori-karti" data-kategori="plajlar.html">Plajlar</button>
+                    <button type="button" class="kategori-karti" data-kategori="restoranlar.html">Restoranlar</button>
+                    <button type="button" class="kategori-karti" data-kategori="kahvalti.html">Kahvaltı</button>
+                    <button type="button" class="kategori-karti" data-kategori="sanat.html">Sanat</button>
+                    <button type="button" class="kategori-karti" data-kategori="doga-yuruyus.html">Doğa &amp; Yürüyüş</button>
+                    <button type="button" class="kategori-karti" data-kategori="aktivite.html">Aktivite</button>
+                    <button type="button" class="kategori-karti" data-kategori="eglence.html">Eğlence</button>
+                </div>
+            </div>
+
+            <div id="butce-alani" class="gizli">
+                <p class="butce-notu">Bütçene uygun mekanları bulmak için bir aralık seç</p>
+                <div class="butce-listesi">
+                    <button type="button" class="butce-butonu" data-butce="0-500">0-500 TL</button>
+                    <button type="button" class="butce-butonu" data-butce="500-2000">500-2000 TL</button>
+                    <button type="button" class="butce-butonu" data-butce="2000-5000">2000-5000 TL</button>
+                    <button type="button" class="butce-butonu" data-butce="5000+">5000+ TL</button>
+                </div>
+            </div>
+
+            <div id="secim-ozeti" class="secim-ozeti gizli">
+                <span>Seçimin:</span>
+                <strong id="secim-metni" class="secim-metni"></strong>
+            </div>
+
+            <a href="tarihi-yerler.html" id="listele-btn" class="listele-buton gizli">Listele</a>
+        </section>
+
+        <!-- Sadece Bütçe Seçildiğinde Tüm Kategorilerden Uygun Mekanlar -->
+        <section class="bolum gizli" id="butce-sonuclari-bolumu" aria-live="polite">
+            <h2 class="bolum-basligi populer-bolum-basligi">
+                <span id="butce-baslik-aralik"></span> TL Bütçeye Uygun Tüm Mekanlar (<span id="butce-sonuc-sayisi">0</span>)
+            </h2>
+            <div id="butce-sonuclari-grid" class="mekan-grid"></div>
+            <p id="butce-bos-mesaj" class="favori-bos-mesaj gizli">Bu bütçe aralığına uygun mekan bulunamadı.</p>
+        </section>
+
+        <!-- Hızlı Rotalar -->
+        <section class="bolum">
+            <h2 class="bolum-basligi populer-bolum-basligi">Hızlı Rotalar</h2>
+            <div class="rota-listesi">
+                <div class="rota-kart">
+                    <h3 class="rota-baslik">Sabah Tarihi &amp; Sanat Turu</h3>
+                    <p class="rota-ozet">Bodrum Kalesi ve Halikarnas Mozolesi ile güne başlayıp Zeki Müren Sanat Müzesi hattında devam eden merkez rotası.</p>
+                    <a href="rota.html?rota=sabah-tarih-sanat" class="rota-link">Rotayı İncele →</a>
+                </div>
+
+                <div class="rota-kart">
+                    <h3 class="rota-baslik">Öğleden Sonra Kültür &amp; Sahil</h3>
+                    <p class="rota-ozet">Bodrum Antik Tiyatrosu ve Bitez Plajı ekseninde hem tarih hem deniz molası sunan dengeli gün planı.</p>
+                    <a href="rota.html?rota=ogleden-sonra-kultur-sahil" class="rota-link">Rotaya Bak →</a>
+                </div>
+
+                <div class="rota-kart">
+                    <h3 class="rota-baslik">Gümüşlük &amp; Gün Batımı Hattı</h3>
+                    <p class="rota-ozet">Sakin kıyı yürüyüşü ve gün batımı manzarasını Gümüşlük sahil sofrasıyla birleştiren akşam rotası.</p>
+                    <a href="rota.html?rota=gumusluk-gun-batimi" class="rota-link">Rotayı Aç →</a>
+                </div>
+
+                <div class="rota-kart">
+                    <h3 class="rota-baslik">Doğa, Kahvaltı, Plaj &amp; Akşam</h3>
+                    <p class="rota-ozet">Leleg Yolu yürüyüşüyle güne başlayıp bahçe kahvaltısı, Bitez Plajı molası ve akşam etkinlik durağıyla günü tamamlayan tam gün rotası.</p>
+                    <a href="rota.html?rota=doga-kahvalti-plaj-eglence" class="rota-link">Rotayı Aç →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bütçene Göre Hazır Günlük Planlar -->
+        <section class="bolum">
+            <h2 class="bolum-basligi populer-bolum-basligi">Bütçene Göre Günlük Planlar</h2>
+            <div class="rota-listesi">
+                <div class="rota-kart">
+                    <h3 class="rota-baslik">0–500 TL Planı</h3>
+                    <p class="rota-ozet">Yel Değirmenleri → Myndos Kapısı → Bitez Halk Plajı (havlunu al gel, ücretsiz yürüyüş ve deniz günü).</p>
+                    <a href="plajlar.html?butce=0-500" class="rota-link">Uygun Yerleri Gör →</a>
+                </div>
+
+                <div class="rota-kart">
+                    <h3 class="rota-baslik">500–2000 TL Planı</h3>
+                    <p class="rota-ozet">Kısmet Lokantası → Bodrum Kalesi (MüzeKart) → Kumbahçe sahil yürüyüşü ve kahve molası.</p>
+                    <a href="tarihi-yerler.html?butce=500-2000" class="rota-link">Uygun Yerleri Gör →</a>
+                </div>
+
+                <div class="rota-kart">
+                    <h3 class="rota-baslik">2000–5000+ TL Planı</h3>
+                    <p class="rota-ozet">Bağarası → Özel plaj/tekne günü → Gümüşlük gün batımı sofrası ile kapsamlı Bodrum deneyimi.</p>
+                    <a href="plajlar.html?butce=2000-5000" class="rota-link">Uygun Yerleri Gör →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popüler Mekanlar -->
+        <section class="bolum" id="populer-mekanlar-bolumu">
+            <h2 class="bolum-basligi populer-bolum-basligi">Popüler Mekanlar</h2>
+            <div class="mekan-grid">
+                <a href="detay.html?mekan=bodrum-kalesi" class="populer-kart-link" data-mekan-id="bodrum-kalesi">
+                    <article class="populer-kart">
+                        <img src="bodrum kalesi.jpg" alt="Bodrum Kalesi" class="populer-gorsel">
+                        <h3 class="populer-baslik">Bodrum Kalesi</h3>
+                        <p class="populer-ozet">Deniz manzarası, tarihi kuleleri ve sergi alanlarıyla Bodrum'un en bilinen simge yapılarından biri.</p>
+                    </article>
+                </a>
+
+                <a href="detay.html?mekan=antik-tiyatro" class="populer-kart-link" data-mekan-id="antik-tiyatro">
+                    <article class="populer-kart">
+                        <img src="tiyatro2.jpg" alt="Bodrum Antik Tiyatrosu" class="populer-gorsel">
+                        <h3 class="populer-baslik">Bodrum Antik Tiyatrosu</h3>
+                        <p class="populer-ozet">Yamaç üzerine kurulu taş oturma sıraları ve şehir manzarasıyla antik dönemin izlerini taşıyan durak.</p>
+                    </article>
+                </a>
+
+                <a href="detay.html?mekan=halikarnas-mozolesi" class="populer-kart-link" data-mekan-id="halikarnas-mozolesi">
+                    <article class="populer-kart">
+                        <img src="halikarnas-mozolesi.jpg" alt="Halikarnas Mozolesi" class="populer-gorsel">
+                        <h3 class="populer-baslik">Halikarnas Mozolesi</h3>
+                        <p class="populer-ozet">Antik dünyanın yedi harikasından biri sayılan anıt mezarın kalıntıları ve açık hava sergi alanıyla öne çıkan nokta.</p>
+                    </article>
+                </a>
+
+                <a href="detay.html?mekan=bitez-plaji" class="populer-kart-link" data-mekan-id="bitez-plaji">
+                    <article class="populer-kart">
+                        <img src="bitez-plaji.jpg" alt="Bitez Plajı" class="populer-gorsel">
+                        <h3 class="populer-baslik">Bitez Plajı</h3>
+                        <p class="populer-ozet">Uzun sahil şeridi, sakin denizi ve kıyı boyunca sıralanan mekanlarıyla keyifli bir sahil rotası.</p>
+                    </article>
+                </a>
+
+                <a href="detay.html?mekan=gumusluk" class="populer-kart-link" data-mekan-id="gumusluk">
+                    <article class="populer-kart">
+                        <img src="gumusluk.jpg" alt="Gümüşlük" class="populer-gorsel">
+                        <h3 class="populer-baslik">Gümüşlük</h3>
+                        <p class="populer-ozet">Sakin atmosferi, sahil yürüyüş hattı ve gün batımı manzarasıyla bilinen özel Bodrum beldesi.</p>
+                    </article>
+                </a>
+            </div>
+        </section>
+
+        <!-- Popüler Restoranlar -->
+        <section class="bolum" id="populer-restoranlar-bolumu">
+            <div class="bolum-yan-yana">
+                <div>
+                    <h2 class="bolum-basligi populer-bolum-basligi">Popüler Restoranlar</h2>
+                </div>
+                <p class="begenilen-yerler-paragraf">
+                    <strong>Kullanıcıların en beğendiği yerler:</strong> Bodrum'da ziyaretçilerden en çok olumlu yorum alan sahil balıkçıları, ev yemekleri durakları ve bahçe sofralarıyla öne çıkan seçili mekanları aşağıda keşfedebilirsin.
+                </p>
+            </div>
+
+            <div class="mekan-grid">
+                <a href="detay.html?mekan=orfoz-restoran" class="populer-kart-link" data-mekan-id="orfoz-restoran">
+                    <article class="populer-kart">
+                        <img src="orfoz-restoran.jpg" alt="Orfoz Restoran" class="populer-gorsel">
+                        <h3 class="populer-baslik">Orfoz Restoran</h3>
+                        <p class="populer-ozet">Kumbahçe sahil hattında deniz manzarası ve özenli deniz ürünleri mutfağıyla öne çıkan köklü adres.</p>
+                    </article>
+                </a>
+
+                <a href="detay.html?mekan=kismet-lokantasi" class="populer-kart-link" data-mekan-id="kismet-lokantasi">
+                    <article class="populer-kart">
+                        <img src="kismet-lokantasi.jpg" alt="Kısmet Lokantası" class="populer-gorsel">
+                        <h3 class="populer-baslik">Kısmet Lokantası</h3>
+                        <p class="populer-ozet">Konacık'ta zeytinyağlıları, ev yemekleri ve klasik esnaf lokantası çizgisiyle bilinen sevilen durak.</p>
+                    </article>
+                </a>
+
+                <a href="detay.html?mekan=bagarasi-bitez" class="populer-kart-link" data-mekan-id="bagarasi-bitez">
+                    <article class="populer-kart">
+                        <img src="bagarasi-bitez.jpg" alt="Bağarası" class="populer-gorsel">
+                        <h3 class="populer-baslik">Bağarası</h3>
+                        <p class="populer-ozet">Bitez'de bahçe atmosferi ve meze çeşitleriyle keyifli sofralar sunan öne çıkan mekanlardan biri.</p>
+                    </article>
+                </a>
+
+                <a href="detay.html?mekan=gumusluk-balik-evi" class="populer-kart-link" data-mekan-id="gumusluk-balik-evi">
+                    <article class="populer-kart">
+                        <img src="gumusluk-balik-evi.jpg" alt="Gümüşlük Balık Evi" class="populer-gorsel">
+                        <h3 class="populer-baslik">Gümüşlük Balık Evi</h3>
+                        <p class="populer-ozet">Gümüşlük kıyısında gün batımı manzarası, deniz ürünleri ve klasik Ege sofrasıyla bilinen sahil mekanı.</p>
+                    </article>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bodrum'da Mutlaka Dene -->
+        <section class="bolum">
+            <h2 class="bolum-basligi populer-bolum-basligi">Bodrum'da Mutlaka Dene</h2>
+            <div class="rota-listesi">
+                <div class="rota-kart">
+                    <h3 class="rota-baslik">Bodrum Mandalinası</h3>
+                    <p class="rota-ozet">Taze sıkım mandalina suyu, gazozu, reçeli ve dondurmasıyla yarımadanın en bilinen lezzeti.</p>
+                </div>
+                <div class="rota-kart">
+                    <h3 class="rota-baslik">Çökertme Kebabı</h3>
+                    <p class="rota-ozet">İnce kibrit patates, sarımsaklı yoğurt ve marine edilmiş etin buluştuğu klasik Bodrum yemeği.</p>
+                </div>
+                <div class="rota-kart">
+                    <h3 class="rota-baslik">Kabak Çiçeği Dolması</h3>
+                    <p class="rota-ozet">Özellikle yaz sabahları toplanan çiçeklerle yapılan zeytinyağlı Ege klasiği.</p>
+                </div>
+                <div class="rota-kart">
+                    <h3 class="rota-baslik">Bitez Dondurması</h3>
+                    <p class="rota-ozet">Sahil yürüyüşüne eşlik eden meyveli ve sütlü çeşitleriyle sıcak günlerin favorisi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ulaşım & Pratik Bilgiler -->
+        <section class="bolum ipucu-kutusu">
+            <h2 class="alt-baslik">Ulaşım &amp; Pratik Bilgiler</h2>
+            <p class="karsilama-notu">
+                <strong>Dolmuş / Toplu Taşıma:</strong> Bodrum merkez otogarından Bitez, Gümbet, Ortakent, Yalıkavak, Turgutreis ve Gümüşlük'e düzenli dolmuş hatları çalışır.<br>
+                <strong>Mevsim &amp; Kalabalık İpucu:</strong> Deniz için en sakin saatler genellikle <strong>08:30 – 10:30</strong> arasıdır. Gün batımı izlemek için Gümüşlük, Turgutreis ve Yel Değirmenleri en keyifli noktalardır.
+            </p>
+        </section>
+
+        <footer class="sayfa-alt-bilgi">
+            <div class="alt-bilgi-baglantilar">
+                <a href="#sayfa-basi">Başa Dön</a>
+                <a href="#populer-mekanlar-bolumu">Popüler Mekanlar</a>
+                <a href="#populer-restoranlar-bolumu">Popüler Restoranlar</a>
+            </div>
+            <p class="alt-bilgi-not">
+                Müze giriş ücretleri, etkinlik biletleri ve çalışma saatleri sezon veya duyurulara göre değişebilir; ziyaret öncesi güncel bilgileri kontrol etmen önerilir.
+            </p>
+        </footer>
     </div>
 
     <script>
-        const mekanlarButon = document.querySelector(".mekanlar-buton");
-        const butceButon = document.querySelector(".butce-buton");
-        const kategoriListesi = document.querySelector(".kategori-listesi");
-        const butceListesi = document.querySelector(".butce-listesi");
+        const mekanlarBtn = document.querySelector("#mekanlar-btn");
+        const butceBtn = document.querySelector("#butce-btn");
+        const kategoriAlani = document.querySelector("#kategori-alani");
+        const butceAlani = document.querySelector("#butce-alani");
         const kategoriKartlari = document.querySelectorAll(".kategori-karti");
         const butceButonlari = document.querySelectorAll(".butce-butonu");
-        const secimMetni = document.querySelector(".secim-metni");
+        const secimOzeti = document.querySelector("#secim-ozeti");
+        const secimMetni = document.querySelector("#secim-metni");
+        const listeleBtn = document.querySelector("#listele-btn");
+        const aramaKutusu = document.querySelector("#mekan-arama");
+        const temizleBtn = document.querySelector("#temizle-btn");
 
-        let seciliKategori = "";
+        const rastgeleBtn = document.querySelector("#rastgele-btn");
+        const rastgeleSonuc = document.querySelector("#rastgele-sonuc");
+        const rastgeleMetin = document.querySelector("#rastgele-metin");
+        const rastgeleLink = document.querySelector("#rastgele-link");
+
+        const aramaSonuclariBolumu = document.querySelector("#arama-sonuclari-bolumu");
+        const aramaSonuclariGrid = document.querySelector("#arama-sonuclari-grid");
+        const aramaSonucSayisi = document.querySelector("#arama-sonuc-sayisi");
+        const aramaBosMesaj = document.querySelector("#arama-bos-mesaj");
+
+        const butceSonuclariBolumu = document.querySelector("#butce-sonuclari-bolumu");
+        const butceSonuclariGrid = document.querySelector("#butce-sonuclari-grid");
+        const butceSonucSayisi = document.querySelector("#butce-sonuc-sayisi");
+        const butceBaslikAralik = document.querySelector("#butce-baslik-aralik");
+        const butceBosMesaj = document.querySelector("#butce-bos-mesaj");
+
+        const favorilerToggleBtn = document.querySelector("#favoriler-toggle-btn");
+        const favorilerPanel = document.querySelector("#favoriler-panel");
+        const favorilerOk = document.querySelector("#favoriler-ok");
+        const favorilerListesi = document.querySelector("#favoriler-listesi");
+        const favoriBosMesaj = document.querySelector("#favori-bos-mesaj");
+        const favoriSayisiEl = document.querySelector("#favori-sayisi");
+
+        const FAVORILER_KEY = "bodrum_favori_mekanlar";
+
+        let seciliKategoriDosya = "";
+        let seciliKategoriAd = "";
         let seciliButce = "";
 
-        function ozetiGuncelle() {
-            if (!seciliKategori && !seciliButce) {
-                secimMetni.textContent = "Henüz kategori veya bütçe seçilmedi";
+        const ARAMA_VERITABANI = [
+            /* Kategoriler */
+            { tip: "Kategori", baslik: "Tarihi Yerler", ozet: "Bodrum Kalesi, Antik Tiyatro, Halikarnas Mozolesi ve antik kentler.", gorsel: "bodrum kalesi.jpg", href: "tarihi-yerler.html" },
+            { tip: "Kategori", baslik: "Plajlar", ozet: "Kumbahçe, Bitez, Yalıkavak, Gümüşlük ve diğer Bodrum plajları.", gorsel: "bitez.jpg", href: "plajlar.html" },
+            { tip: "Kategori", baslik: "Sanat", ozet: "Müzeler, sanat köyleri, galeriler ve kültür evleri.", gorsel: "zeki-muren-sanat-muzesi.jpg", href: "sanat.html" },
+            { tip: "Kategori", baslik: "Kahvaltı", ozet: "Serpme kahvaltı, bahçe sofraları ve Ege kahvaltı durakları.", gorsel: "inari-kahvalti.jpg", href: "kahvalti.html" },
+            { tip: "Kategori", baslik: "Doğa & Yürüyüş", ozet: "Pedasa parkuru, Leleg Yolu, koy yürüyüşleri ve seyir tepeleri.", gorsel: "pedasa.jpg", href: "doga-yuruyus.html" },
+            { tip: "Kategori", baslik: "Restoranlar", ozet: "Sahil balıkçıları, esnaf lokantaları ve bahçe sofraları.", gorsel: "orfoz-restoran.jpg", href: "restoranlar.html" },
+            { tip: "Kategori", baslik: "Aktivite", ozet: "Gezi, doğa yürüyüşü ve deneyim rotaları.", gorsel: "pedasa.jpg", href: "aktivite.html" },
+            { tip: "Kategori", baslik: "Eğlence", ozet: "Akşam programları ve etkinlik durakları.", gorsel: "inspera-bodrum.jpg", href: "eglence.html" },
+
+            /* Tarihi Yerler */
+            { tip: "Tarihi Yer", baslik: "Bodrum Kalesi", ozet: "Deniz manzarası, tarihi kuleleri ve sergi alanlarıyla simge yapı.", gorsel: "bodrum kalesi.jpg", href: "detay.html?mekan=bodrum-kalesi" },
+            { tip: "Tarihi Yer", baslik: "Bodrum Antik Tiyatrosu", ozet: "Yamaç üzerine kurulu taş oturma sıraları ve şehir manzarası.", gorsel: "tiyatro2.jpg", href: "detay.html?mekan=antik-tiyatro" },
+            { tip: "Tarihi Yer", baslik: "Halikarnas Mozolesi", ozet: "Antik dünyanın yedi harikasından biri sayılan anıt mezar kalıntıları.", gorsel: "halikarnas-mozolesi.jpg", href: "detay.html?mekan=halikarnas-mozolesi" },
+            { tip: "Tarihi Yer", baslik: "Pedasa Antik Kenti", ozet: "Konacık tepelerindeki sur kalıntıları ve yürüyüş rotaları.", gorsel: "pedasa.jpg", href: "detay.html?mekan=pedasa" },
+            { tip: "Tarihi Yer", baslik: "Kaya Mezarları", ozet: "Kayalıklara oyulmuş antik mezar odaları.", gorsel: "kaya-mezarlari.jpg", href: "detay.html?mekan=kaya-mezarlari" },
+            { tip: "Tarihi Yer", baslik: "Bodrum Yel Değirmenleri", ozet: "Bodrum ve Gümbet sırtlarındaki taş gövdeli yel değirmenleri.", gorsel: "bodrum-yel-degirmenleri-blog-min.jpg", href: "detay.html?mekan=yel-degirmenleri" },
+            { tip: "Tarihi Yer", baslik: "Bodrum Tersanesi", ozet: "Kuleleri ve sur duvarlarıyla kıyı hattındaki tarihi yapı.", gorsel: "bodrum tersanesi.jpg", href: "detay.html?mekan=tersane" },
+            { tip: "Tarihi Yer", baslik: "Dionysos Tapınağı", ozet: "Antik döneme ait mimari kalıntılar.", gorsel: "dionysos2.webp", href: "detay.html?mekan=dionysos-tapinagi" },
+            { tip: "Tarihi Yer", baslik: "Myndos Kapısı", ozet: "Antik Halikarnas surlarının batı girişi.", gorsel: "myndos-kapisi.jpg", href: "detay.html?mekan=myndos-kapisi" },
+            { tip: "Tarihi Yer", baslik: "İassos Antik Kenti", ozet: "Kıyı şeridi boyunca uzanan surları ve tiyatro kalıntıları.", gorsel: "iassos-antik-kenti-01.jpg", href: "detay.html?mekan=iassos" },
+
+            /* Sanat */
+            { tip: "Sanat", baslik: "Zeki Müren Sanat Müzesi", ozet: "Sahne kostümleri ve özel eşyaların sergilendiği müze ev.", gorsel: "zeki-muren-sanat-muzesi.jpg", href: "detay.html?mekan=zeki-muren-sanat-muzesi" },
+            { tip: "Sanat", baslik: "Dibeklihan Kültür ve Sanat Köyü", ozet: "Ortakent'te taş mimari içinde sergi alanları ve atölyeler.", gorsel: "dibeklihan.jpg", href: "detay.html?mekan=dibeklihan-kultur-ve-sanat-koyu" },
+            { tip: "Sanat", baslik: "Inspera Bodrum", ozet: "Sahne sanatları, konserler ve sergiler sunan kültür merkezi.", gorsel: "inspera-bodrum.jpg", href: "detay.html?mekan=inspera-bodrum" },
+            { tip: "Sanat", baslik: "Arthill", ozet: "Resim, heykel ve sanat etkinlikleriyle öne çıkan özel müze.", gorsel: "arthill.jpg", href: "detay.html?mekan=arthill" },
+            { tip: "Sanat", baslik: "Osmanlı Tersanesi", ozet: "Sergi ve kültür-sanat buluşmalarına ev sahipliği yapan yapı.", gorsel: "osmanli-tersanesi.jpg", href: "detay.html?mekan=osmanli-tersanesi" },
+            { tip: "Sanat", baslik: "Küsad Art Gallery", ozet: "Farklı disiplinlerden sanatçıların eserlerini bir araya getiren galeri.", gorsel: "kusad-art-gallery.jpg", href: "detay.html?mekan=kusad-art-gallery" },
+            { tip: "Sanat", baslik: "Mona Titti Art Gallery", ozet: "Çağdaş sanat eserleri ve sergiler sunan galeri.", gorsel: "mona-titti-art-gallery.jpg", href: "detay.html?mekan=mona-titti-art-gallery" },
+            { tip: "Sanat", baslik: "Atölye2İs", ozet: "Gündoğan'da el emeği ve sanatsal üretimlerin sergilendiği atölye.", gorsel: "atolye-2sis.jpg", href: "detay.html?mekan=atolye-2sis" },
+            { tip: "Sanat", baslik: "Turhan Selçuk Karikatürlü Ev", ozet: "Karikatür ve çizim sanatına odaklanan kültür noktası.", gorsel: "karikaturlu-ev.jpg", href: "detay.html?mekan=turhan-selcuk-karikaturlu-ev" },
+
+            /* Plajlar */
+            { tip: "Plaj", baslik: "Kumbahçe Plajı", ozet: "Merkeze yürüme mesafesinde kale manzaralı kıyı.", gorsel: "kumbahce.jpg", href: "detay.html?mekan=kumbahce-plaji" },
+            { tip: "Plaj", baslik: "Gümbet Plajı", ozet: "Uzun sahil bandı ve hareketli çevresiyle bilinen koy.", gorsel: "gumbet.jpg", href: "detay.html?mekan=gumbet-plaji" },
+            { tip: "Plaj", baslik: "Bardakçı Koyu Plajı", ozet: "Merkeze yakın küçük koy yapısına sahip sahil.", gorsel: "bardakci.jpg", href: "detay.html?mekan=bardakci-koyu-plaji" },
+            { tip: "Plaj", baslik: "Bitez Halk Plajı", ozet: "Sakin koy dokusu ve sahil yürüyüş hattı.", gorsel: "bitez.jpg", href: "detay.html?mekan=bitez-halk-plaji" },
+            { tip: "Plaj", baslik: "Ortakent Plajı", ozet: "Geniş kumsal hattı ve düzenli kıyı çizgisi.", gorsel: "ortakent.jpg", href: "detay.html?mekan=ortakent-plaji" },
+            { tip: "Plaj", baslik: "Yahşi Plajı", ozet: "Berrak suyuyla tercih edilen kumsal.", gorsel: "yahsi.jpg", href: "detay.html?mekan=yahsi-plaji" },
+            { tip: "Plaj", baslik: "Yalıkavak Halk Plajı", ozet: "Geniş kıyı şeritli halk plajı.", gorsel: "yalikavak.jpg", href: "detay.html?mekan=yalikavak-halk-plaji" },
+            { tip: "Plaj", baslik: "Türkbükü Sahili", ozet: "İskeleleri ve sezonluk hareketliliğiyle tanınan kıyı.", gorsel: "turkbuku.jpg", href: "detay.html?mekan=turkbuku-sahili" },
+            { tip: "Plaj", baslik: "Gündoğan Halk Plajı", ozet: "Korunaklı koy yapısı ve sakin sahil çizgisi.", gorsel: "gundogan.jpg", href: "detay.html?mekan=gundogan-halk-plaji" },
+            { tip: "Plaj", baslik: "Gümüşlük Plajı", ozet: "Tavşan Adası manzaralı ve gün batımıyla öne çıkan sahil.", gorsel: "gumusluk.jpg", href: "detay.html?mekan=gumusluk-plaji" },
+            { tip: "Plaj", baslik: "Turgutreis Günbatımı Plajı", ozet: "Gün batımı manzarasıyla bilinen sahil.", gorsel: "turgutreis.jpg", href: "detay.html?mekan=turgutreis-gunbatimi-plaji" },
+            { tip: "Plaj", baslik: "Karaincir Koyu Plajı", ozet: "İnce kumu ve koy formuyla ailelere uygun plaj.", gorsel: "karaincir.jpg", href: "detay.html?mekan=karaincir-koyu-plaji" },
+            { tip: "Plaj", baslik: "Akyarlar Sahili", ozet: "Kos Adası karşısında açık ufuklu kıyı.", gorsel: "akyarlar.jpg", href: "detay.html?mekan=akyarlar-sahili" },
+            { tip: "Plaj", baslik: "Torba Halk Plajı", ozet: "Çam ağaçlarıyla çevrili sakin koy noktası.", gorsel: "torba.jpg", href: "detay.html?mekan=torba-halk-plaji" },
+
+            /* Kahvaltı */
+            { tip: "Kahvaltı", baslik: "İnari Bahçe Kahvaltı", ozet: "Sakin bahçe ortamı ve ev yapımı reçellerle öne çıkan kahvaltı noktası.", gorsel: "inari-kahvalti.jpg", href: "detay.html?mekan=inari-bahce-kahvalti" },
+            { tip: "Kahvaltı", baslik: "Kardeşler Börek & Kahvaltı", ozet: "Merkez çevresinde pratik ve bütçe dostu sabah kahvaltısı durağı.", gorsel: "kardesler-kahvalti.jpg", href: "detay.html?mekan=kardesler-borek-kahvalti" },
+            { tip: "Kahvaltı", baslik: "Gümüşlük Sahil Kahvaltı", ozet: "Deniz kenarında taze ürünler ve manzaralı kahvaltı sofrası.", gorsel: "gumusluk-kahvalti.jpg", href: "detay.html?mekan=gumusluk-sahil-kahvalti" },
+
+            /* Doğa & Yürüyüş */
+            { tip: "Doğa & Yürüyüş", baslik: "Leleg Yolu Parkuru", ozet: "Antik taş yollar, zeytinlikler ve yarımada manzarası eşliğinde yürüyüş rotası.", gorsel: "leleg-yolu.jpg", href: "detay.html?mekan=leleg-yolu" },
+            { tip: "Doğa & Yürüyüş", baslik: "Karia Yolu (Bodrum Etabı)", ozet: "Kıyılar ve çam ormanları arasından geçen doğa yürüyüşü hattı.", gorsel: "karia-yolu.jpg", href: "detay.html?mekan=karia-yolu" },
+            { tip: "Doğa & Yürüyüş", baslik: "Gümbet - Bitez Sahil Yürüyüşü", ozet: "Deniz kenarında düz ve keyifli akşam yürüyüşü parkuru.", gorsel: "bitez.jpg", href: "detay.html?mekan=gumbet-bitez-yuruyus" },
+
+            /* Restoranlar */
+            { tip: "Restoran", baslik: "Orfoz Restoran", ozet: "Kumbahçe sahil hattında deniz ürünleri mutfağı.", gorsel: "orfoz-restoran.jpg", href: "detay.html?mekan=orfoz-restoran" },
+            { tip: "Restoran", baslik: "Kısmet Lokantası", ozet: "Konacık'ta zeytinyağlılar ve ev yemekleri.", gorsel: "kismet-lokantasi.jpg", href: "detay.html?mekan=kismet-lokantasi" },
+            { tip: "Restoran", baslik: "Bağarası", ozet: "Bitez'de bahçe atmosferi ve meze çeşitleri.", gorsel: "bagarasi-bitez.jpg", href: "detay.html?mekan=bagarasi-bitez" },
+            { tip: "Restoran", baslik: "Gümüşlük Balık Evi", ozet: "Gümüşlük kıyısında gün batımı ve Ege sofrası.", gorsel: "gumusluk-balik-evi.jpg", href: "detay.html?mekan=gumusluk-balik-evi" }
+        ];
+
+        const MEKAN_BUTCELERI = {
+            /* Tarihi Yerler */
+            "bodrum-kalesi": ["0-500", "500-2000"],
+            "antik-tiyatro": ["0-500", "500-2000", "2000-5000"],
+            "halikarnas-mozolesi": ["0-500"],
+            "pedasa": ["0-500", "500-2000"],
+            "kaya-mezarlari": ["0-500"],
+            "yel-degirmenleri": ["0-500"],
+            "tersane": ["0-500"],
+            "dionysos-tapinagi": ["0-500"],
+            "myndos-kapisi": ["0-500"],
+            "iassos": ["0-500", "500-2000"],
+
+            /* Sanat */
+            "zeki-muren-sanat-muzesi": ["0-500"],
+            "dibeklihan-kultur-ve-sanat-koyu": ["0-500", "500-2000"],
+            "inspera-bodrum": ["500-2000", "2000-5000"],
+            "arthill": ["0-500", "500-2000"],
+            "osmanli-tersanesi": ["0-500"],
+            "kusad-art-gallery": ["0-500"],
+            "mona-titti-art-gallery": ["0-500"],
+            "atolye-2sis": ["0-500", "500-2000", "2000-5000"],
+            "turhan-selcuk-karikaturlu-ev": ["0-500"],
+
+            /* Plajlar */
+            "kumbahce-plaji": ["0-500", "500-2000"],
+            "gumbet-plaji": ["0-500", "500-2000", "2000-5000"],
+            "bardakci-koyu-plaji": ["500-2000", "2000-5000"],
+            "bitez-halk-plaji": ["0-500", "500-2000"],
+            "ortakent-plaji": ["0-500", "500-2000"],
+            "yahsi-plaji": ["0-500", "500-2000"],
+            "yalikavak-halk-plaji": ["0-500", "500-2000"],
+            "turkbuku-sahili": ["2000-5000", "5000+"],
+            "gundogan-halk-plaji": ["0-500", "500-2000"],
+            "gumusluk-plaji": ["0-500", "500-2000", "2000-5000"],
+            "turgutreis-gunbatimi-plaji": ["0-500", "500-2000"],
+            "karaincir-koyu-plaji": ["0-500", "500-2000"],
+            "akyarlar-sahili": ["0-500", "500-2000"],
+            "torba-halk-plaji": ["0-500", "500-2000"],
+
+            /* Kahvaltı */
+            "inari-bahce-kahvalti": ["500-2000"],
+            "kardesler-borek-kahvalti": ["0-500", "500-2000"],
+            "gumusluk-sahil-kahvalti": ["500-2000", "2000-5000"],
+
+            /* Doğa & Yürüyüş */
+            "leleg-yolu": ["0-500", "500-2000"],
+            "karia-yolu": ["0-500"],
+            "gumbet-bitez-yuruyus": ["0-500"],
+
+            /* Restoranlar */
+            "orfoz-restoran": ["5000+"],
+            "kismet-lokantasi": ["500-2000"],
+            "bagarasi-bitez": ["2000-5000"],
+            "gumusluk-balik-evi": ["2000-5000", "5000+"]
+        };
+
+        function turkceKucult(metin) {
+            return (metin || "").toLocaleLowerCase("tr").trim();
+        }
+
+        function hrefTenMekanIdAl(href) {
+            const query = (href || "").split("?")[1] || "";
+            return new URLSearchParams(query).get("mekan") || "";
+        }
+
+        function favorileriOku() {
+            try {
+                const raw = localStorage.getItem(FAVORILER_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function favorileriYaz(liste) {
+            try {
+                localStorage.setItem(FAVORILER_KEY, JSON.stringify(liste));
+            } catch (e) {}
+        }
+
+        function sayfadakiKartlariTopla() {
+            const kartLinkleri = document.querySelectorAll(".populer-kart-link[data-mekan-id]");
+            const harita = {};
+
+            kartLinkleri.forEach((link) => {
+                const id = link.dataset.mekanId;
+                const baslik = link.querySelector(".populer-baslik")?.textContent.trim() || id;
+                const ozet = link.querySelector(".populer-ozet")?.textContent.trim() || "";
+                const gorsel = link.querySelector(".populer-gorsel")?.getAttribute("src") || "";
+                const href = link.getAttribute("href") || `detay.html?mekan=${encodeURIComponent(id)}`;
+
+                harita[id] = { id, baslik, ozet, gorsel, href };
+            });
+
+            return harita;
+        }
+
+        const kartVerileri = sayfadakiKartlariTopla();
+
+        function favoriPaneliniGuncelle() {
+            const favoriler = favorileriOku();
+            favoriSayisiEl.textContent = favoriler.length;
+            favorilerListesi.innerHTML = "";
+
+            if (favoriler.length === 0) {
+                favoriBosMesaj.classList.remove("gizli");
+            } else {
+                favoriBosMesaj.classList.add("gizli");
+
+                favoriler.forEach((id) => {
+                    const veri = kartVerileri[id];
+                    if (!veri) return;
+
+                    const kartLink = document.createElement("a");
+                    kartLink.href = veri.href;
+                    kartLink.className = "populer-kart-link";
+
+                    kartLink.innerHTML = `
+                        <article class="populer-kart">
+                            <img src="${veri.gorsel}" alt="${veri.baslik}" class="populer-gorsel">
+                            <h3 class="populer-baslik">${veri.baslik}</h3>
+                            <p class="populer-ozet">${veri.ozet}</p>
+                        </article>
+                    `;
+
+                    const kalpBtn = document.createElement("button");
+                    kalpBtn.type = "button";
+                    kalpBtn.className = "favori-kalp-btn aktif";
+                    kalpBtn.setAttribute("aria-label", `${veri.baslik} favorilerden çıkar`);
+                    kalpBtn.textContent = "♥";
+                    kalpBtn.addEventListener("click", (event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        favoriDegistir(id);
+                    });
+
+                    kartLink.querySelector(".populer-kart").appendChild(kalpBtn);
+                    favorilerListesi.appendChild(kartLink);
+                });
+            }
+
+            document.querySelectorAll(".populer-kart-link[data-mekan-id]").forEach((link) => {
+                const id = link.dataset.mekanId;
+                const btn = link.querySelector(".favori-kalp-btn");
+                if (!btn) return;
+                const aktifMi = favoriler.includes(id);
+                btn.classList.toggle("aktif", aktifMi);
+                btn.textContent = aktifMi ? "♥" : "♡";
+                btn.setAttribute("aria-label", aktifMi ? "Favorilerden çıkar" : "Favorilere ekle");
+            });
+        }
+
+        function favoriDegistir(id) {
+            const mevcut = favorileriOku();
+            const index = mevcut.indexOf(id);
+            if (index > -1) {
+                mevcut.splice(index, 1);
+            } else {
+                mevcut.push(id);
+            }
+            favorileriYaz(mevcut);
+            favoriPaneliniGuncelle();
+        }
+
+        function butceKartlariniGuncelle() {
+            if (!seciliButce || seciliKategoriDosya) {
+                butceSonuclariBolumu.classList.add("gizli");
+                butceSonuclariGrid.innerHTML = "";
+                butceSonucSayisi.textContent = "0";
+                butceBosMesaj.classList.add("gizli");
                 return;
             }
 
-            const parcalar = [];
-            if (seciliKategori) parcalar.push("Kategori: " + seciliKategori);
-            if (seciliButce) parcalar.push("Bütçe: " + seciliButce);
-            secimMetni.textContent = parcalar.join(" • ");
+            const favoriSet = new Set(favorileriOku());
+            const eslesenler = ARAMA_VERITABANI.filter((item) => {
+                if (item.tip === "Kategori") return false;
+                const id = hrefTenMekanIdAl(item.href);
+                const bantlar = MEKAN_BUTCELERI[id] || [];
+                return bantlar.includes(seciliButce);
+            });
+
+            butceBaslikAralik.textContent = seciliButce;
+            butceSonucSayisi.textContent = String(eslesenler.length);
+            butceSonuclariGrid.innerHTML = "";
+            butceSonuclariBolumu.classList.remove("gizli");
+
+            if (eslesenler.length === 0) {
+                butceBosMesaj.classList.remove("gizli");
+                return;
+            }
+
+            butceBosMesaj.classList.add("gizli");
+
+            eslesenler.forEach((item) => {
+                const id = hrefTenMekanIdAl(item.href);
+                const link = document.createElement("a");
+                link.href = item.href;
+                link.className = "populer-kart-link";
+                if (id) link.dataset.mekanId = id;
+
+                link.innerHTML = `
+                    <article class="populer-kart">
+                        <img src="${item.gorsel}" alt="${item.baslik}" class="populer-gorsel">
+                        <h3 class="populer-baslik">${item.baslik}</h3>
+                        <p class="populer-ozet"><strong>${item.tip}:</strong> ${item.ozet}</p>
+                    </article>
+                `;
+
+                if (id) {
+                    const kart = link.querySelector(".populer-kart");
+                    const kalpBtn = document.createElement("button");
+                    kalpBtn.type = "button";
+                    const aktifMi = favoriSet.has(id);
+                    kalpBtn.className = aktifMi ? "favori-kalp-btn aktif" : "favori-kalp-btn";
+                    kalpBtn.textContent = aktifMi ? "♥" : "♡";
+                    kalpBtn.setAttribute("aria-label", aktifMi ? "Favorilerden çıkar" : "Favorilere ekle");
+                    kalpBtn.addEventListener("click", (event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        favoriDegistir(id);
+                        butceKartlariniGuncelle();
+                    });
+                    kart.appendChild(kalpBtn);
+                }
+
+                butceSonuclariGrid.appendChild(link);
+            });
         }
 
-        mekanlarButon.addEventListener("click", () => {
-            kategoriListesi.classList.toggle("gizli");
+        document.querySelectorAll(".populer-kart-link[data-mekan-id]").forEach((link) => {
+            const id = link.dataset.mekanId;
+            const kart = link.querySelector(".populer-kart");
+            if (!kart || kart.querySelector(".favori-kalp-btn")) return;
+
+            const kalpBtn = document.createElement("button");
+            kalpBtn.type = "button";
+            kalpBtn.className = "favori-kalp-btn";
+            kalpBtn.textContent = "♡";
+            kalpBtn.addEventListener("click", (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                favoriDegistir(id);
+            });
+
+            kart.appendChild(kalpBtn);
         });
 
-        butceButon.addEventListener("click", () => {
-            butceListesi.classList.toggle("gizli");
+        favorilerToggleBtn.addEventListener("click", () => {
+            const acikMi = !favorilerPanel.classList.contains("gizli");
+            favorilerPanel.classList.toggle("gizli", acikMi);
+            favorilerToggleBtn.setAttribute("aria-expanded", String(!acikMi));
+            favorilerOk.textContent = acikMi ? "▾" : "▴";
+        });
+
+        rastgeleBtn.addEventListener("click", () => {
+            const mekanListesi = ARAMA_VERITABANI.filter((item) => item.tip !== "Kategori");
+            if (mekanListesi.length === 0) return;
+            const secilen = mekanListesi[Math.floor(Math.random() * mekanListesi.length)];
+            rastgeleMetin.innerHTML = `Bugün <strong>${secilen.baslik}</strong> (${secilen.tip}) gitmeye ne dersin?`;
+            rastgeleLink.href = secilen.href;
+            rastgeleSonuc.classList.remove("gizli");
+        });
+
+        function temizleButonunuGuncelle() {
+            const aramaVar = aramaKutusu.value.trim().length > 0;
+            const filtreVar = Boolean(seciliKategoriAd || seciliButce);
+            temizleBtn.classList.toggle("gizli", !(aramaVar || filtreVar));
+        }
+
+        function secimiGuncelle() {
+            const parcalar = [];
+            if (seciliKategoriAd) parcalar.push(seciliKategoriAd);
+            if (seciliButce) parcalar.push(seciliButce + " TL");
+
+            if (parcalar.length > 0) {
+                secimMetni.textContent = parcalar.join(" • ");
+                secimOzeti.classList.remove("gizli");
+
+                const hedefSayfa = seciliKategoriDosya || "tarihi-yerler.html";
+                const params = new URLSearchParams();
+                if (seciliButce) params.set("butce", seciliButce);
+                const queryString = params.toString();
+                listeleBtn.href = queryString ? `${hedefSayfa}?${queryString}` : hedefSayfa;
+                listeleBtn.classList.remove("gizli");
+            } else {
+                secimOzeti.classList.add("gizli");
+                listeleBtn.classList.add("gizli");
+            }
+
+            butceKartlariniGuncelle();
+            temizleButonunuGuncelle();
+        }
+
+        function aramaYap() {
+            const aranan = turkceKucult(aramaKutusu.value);
+
+            document.querySelectorAll(".mekan-grid .populer-kart-link").forEach((link) => {
+                const metin = turkceKucult(link.textContent);
+                link.style.display = !aranan || metin.includes(aranan) ? "" : "none";
+            });
+
+            kategoriKartlari.forEach((kart) => {
+                const metin = turkceKucult(kart.textContent);
+                kart.style.display = !aranan || metin.includes(aranan) ? "" : "none";
+            });
+
+            if (!aranan) {
+                aramaSonuclariBolumu.classList.add("gizli");
+                aramaSonuclariGrid.innerHTML = "";
+                aramaSonucSayisi.textContent = "0";
+                aramaBosMesaj.classList.add("gizli");
+                temizleButonunuGuncelle();
+                return;
+            }
+
+            const eslesenler = ARAMA_VERITABANI.filter((item) => {
+                const birlesik = turkceKucult(`${item.tip} ${item.baslik} ${item.ozet}`);
+                return birlesik.includes(aranan);
+            });
+
+            aramaSonuclariBolumu.classList.remove("gizli");
+            aramaSonucSayisi.textContent = String(eslesenler.length);
+            aramaSonuclariGrid.innerHTML = "";
+
+            if (eslesenler.length === 0) {
+                aramaBosMesaj.classList.remove("gizli");
+            } else {
+                aramaBosMesaj.classList.add("gizli");
+
+                eslesenler.forEach((item) => {
+                    const link = document.createElement("a");
+                    link.href = item.href;
+                    link.className = "populer-kart-link";
+                    link.innerHTML = `
+                        <article class="populer-kart">
+                            <img src="${item.gorsel}" alt="${item.baslik}" class="populer-gorsel">
+                            <h3 class="populer-baslik">${item.baslik}</h3>
+                            <p class="populer-ozet"><strong>${item.tip}:</strong> ${item.ozet}</p>
+                        </article>
+                    `;
+                    aramaSonuclariGrid.appendChild(link);
+                });
+            }
+
+            temizleButonunuGuncelle();
+        }
+
+        mekanlarBtn.addEventListener("click", () => {
+            kategoriAlani.classList.toggle("gizli");
+        });
+
+        butceBtn.addEventListener("click", () => {
+            butceAlani.classList.toggle("gizli");
         });
 
         kategoriKartlari.forEach((kart) => {
             kart.addEventListener("click", () => {
-                const metin = kart.querySelector("span").textContent.trim();
-                seciliKategori = seciliKategori === metin ? "" : metin;
-                ozetiGuncelle();
+                const zatenSecili = kart.classList.contains("aktif-secim");
+                kategoriKartlari.forEach((k) => k.classList.remove("aktif-secim"));
+
+                if (zatenSecili) {
+                    seciliKategoriDosya = "";
+                    seciliKategoriAd = "";
+                } else {
+                    kart.classList.add("aktif-secim");
+                    seciliKategoriDosya = kart.dataset.kategori || "";
+                    seciliKategoriAd = kart.textContent.trim();
+                }
+                secimiGuncelle();
             });
         });
 
-        butceButonlari.forEach((buton) => {
-            buton.addEventListener("click", () => {
-                const metin = buton.textContent.trim();
-                seciliButce = seciliButce === metin ? "" : metin;
-                ozetiGuncelle();
+        butceButonlari.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const zatenSecili = btn.classList.contains("aktif-secim");
+                butceButonlari.forEach((b) => b.classList.remove("aktif-secim"));
+
+                if (zatenSecili) {
+                    seciliButce = "";
+                } else {
+                    btn.classList.add("aktif-secim");
+                    seciliButce = btn.dataset.butce || "";
+                }
+                secimiGuncelle();
             });
         });
+
+        aramaKutusu.addEventListener("input", aramaYap);
+
+        temizleBtn.addEventListener("click", () => {
+            aramaKutusu.value = "";
+            seciliKategoriDosya = "";
+            seciliKategoriAd = "";
+            seciliButce = "";
+            kategoriKartlari.forEach((k) => {
+                k.classList.remove("aktif-secim");
+                k.style.display = "";
+            });
+            butceButonlari.forEach((b) => b.classList.remove("aktif-secim"));
+            document.querySelectorAll(".mekan-grid .populer-kart-link").forEach((link) => {
+                link.style.display = "";
+            });
+            aramaSonuclariBolumu.classList.add("gizli");
+            aramaSonuclariGrid.innerHTML = "";
+            aramaSonucSayisi.textContent = "0";
+            aramaBosMesaj.classList.add("gizli");
+            rastgeleSonuc.classList.add("gizli");
+            secimiGuncelle();
+        });
+
+        favoriPaneliniGuncelle();
     </script>
 </body>
 </html>
